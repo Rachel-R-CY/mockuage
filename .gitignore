@@ -8,3 +8,4 @@ __pycache__/
 *.aiff
 .env
 .claude/
+data/external/

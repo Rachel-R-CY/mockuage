@@ -200,7 +200,7 @@ def score(audio: bytes, words: list[dict]) -> dict:
             sc = gop_to_score(gop)
             frames = [f for x in r for f in x[2]]
             t0 = frames[0] * 0.02 if frames else None
-            pres.append({"ipa": p["ipa"], "score": sc, "heard": heard if sc < 70 else None, "t": t0})
+            pres.append({"ipa": p["ipa"], "score": sc, "gop": round(gop, 3), "heard": heard if sc < 70 else None, "t": t0})
             all_scores.append(sc)
         sres = []
         for s in w["syllables"]:
