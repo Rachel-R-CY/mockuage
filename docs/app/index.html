@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockuage · 用母语念外语</title>
+<link rel="stylesheet" href="style.css?v=2111dce4">
+</head>
+<body class="static-app">
+<header>
+  <div class="brand"><span class="logo">Mockuage</span><span class="en">用母语念外语</span></div>
+  <p class="tagline">用母语的发音去念外语 —— 开口的拐杖，用熟了就撤掉。<span class="badge">MVP · 普通话 → English / 日本語</span></p>
+</header>
+
+<main>
+  <section class="card" id="input-card">
+    <div class="row">
+      <div class="seg" id="lang-seg">
+        <button data-lang="en" class="on">English</button>
+        <button data-lang="ja">日本語</button>
+      </div>
+      <div class="seg" id="src-seg" title="你输入的是什么语言">
+        <button data-src="zh" class="on">我说中文</button>
+        <button data-src="target">直接输外语</button>
+      </div>
+      <select id="phrase"><option value="">📒 常用句</option></select>
+    </div>
+    <textarea id="text" rows="2" placeholder="输入你想说的中文，比如：附近有便宜的餐厅吗？">洗手间在哪里</textarea>
+    <div class="row">
+      <button class="primary" id="go">转写 Transliterate</button>
+      <span class="hint" id="status"></span>
+    </div>
+  </section>
+
+  <section class="card hidden" id="result-card">
+    <div class="from hidden" id="from"></div>
+    <div class="row level-row">
+      <span class="hint">提示程度：</span>
+      <div class="seg" id="level-seg" title="练熟了就把拐杖往下撤">
+        <button data-level="hanzi" class="on">汉字谐音</button>
+        <button data-level="pinyin">只看拼音</button>
+        <button data-level="text">只看原文</button>
+      </div>
+      <span class="hint" id="level-hint"></span>
+    </div>
+    <div class="sentence" id="sentence"></div>
+    <div class="row">
+      <button id="play">▶ 标准音</button>
+      <button id="play-slow">🐢 慢速</button>
+      <span class="legend"><i class="dot red"></i>危险音：谐音不准，点开看怎么念 <i class="dot gray"></i>灰色小字：只发辅音</span>
+    </div>
+    <div id="dangers"></div>
+  </section>
+
+  <section class="card hidden" id="practice-card">
+    <h2>跟读打分 <small>Shadowing · 音素级 GOP</small></h2>
+    <div class="row">
+      <button class="primary" id="rec">🎙 开始跟读</button>
+      <label class="upload">或上传音频 <input type="file" id="file" accept="audio/*"></label>
+      <span class="hint" id="rec-status"></span>
+    </div>
+    <div id="score" class="hidden">
+      <div class="score-head">
+        <div class="ring" id="ring"><span id="overall">0</span></div>
+        <div>
+          <div class="score-words" id="score-words"></div>
+          <div class="phones" id="phones"></div>
+        </div>
+      </div>
+      <ul class="feedback" id="feedback"></ul>
+      <details class="debug"><summary>模型听到的音素 / Recognized phones</summary>
+        <div>期望 expected：<code id="exp"></code></div>
+        <div>听到 recognized：<code id="recog"></code></div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>G2P: g2p_en · pykakasi ｜ 打分: wav2vec2-xlsr-53-espeak + CTC forced alignment + GOP ｜ TTS: Web Speech API</footer>
+<script src="engine.js?v=2111dce4"></script>
+<script src="static-api.js?v=2111dce4"></script>
+<script src="app.js?v=2111dce4"></script>
+</body>
+</html>

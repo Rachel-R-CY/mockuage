@@ -13,6 +13,7 @@ MVP：**普通话母语 → English / 日本語**，实现了三个核心功能�
 技术方案见 [docs/DESIGN.md](docs/DESIGN.md)，路线图见 [docs/ROADMAP.md](docs/ROADMAP.md)。
 
 项目介绍页：https://rachel-r-cy.github.io/mockuage/
+**在线试用（英语，打开就能用）：https://rachel-r-cy.github.io/mockuage/app/**
 
 ![跟读打分](docs/assets/en_score.png)
 
@@ -53,7 +54,13 @@ get facebook/m2m100_418M m2m100_418M "config.json generation_config.json pytorch
 
 - 项目介绍页：GitHub Pages，从 `main` 分支的 `/docs` 目录发布
 - 演示视频：`docs/assets/demo.mp4`，嵌在项目介绍页里
-- 在线完整 demo：暂未部署。Hugging Face 的 Docker Space 需要付费账单；`Dockerfile` 和 `deploy/push_space.sh <hf-user>/<space-name>` 已备好，开通后可直接用
+- **在线版（英语）**：`docs/app/`，纯前端，跟着 GitHub Pages 一起发布
+  - 转写引擎 `docs/app/engine.js` 是 `backend/english.py` + `tones.py` 的 JS 移植；规则表、字表、危险音、常用句由 `tools/build_web.py` 从 Python 导出到 `docs/app/data/`，数据只有一份来源
+  - 一致性：`tools/parity_test.py` 在 5000+ 个 CMUdict 词上逐字段比较 Python 和 JS 的输出，**100% 一致**
+  - 中文输入：先查常用句，查不到时用 transformers.js 在浏览器里运行同一个 opus-mt-zh-en 模型（int8 量化，第一次用要下载约 113 MB，回译模型再约 113 MB，在后台加载）
+  - 和本地版的差别：读音只查 CMUdict（约 12 万词，查不到的词会提示，本地版会用 g2p_en 神经网络猜）；同形异音词总是用第一个读音；不提供日语和跟读打分
+  - 改了 `backend/` 或 `frontend/` 之后：`.venv/bin/python tools/build_web.py && .venv/bin/python tools/parity_test.py`
+- 在线完整 demo（含打分）：暂未部署。Hugging Face 的 Docker Space 需要付费账单；`Dockerfile` 和 `deploy/push_space.sh <hf-user>/<space-name>` 已备好，开通后可直接用
 
 ## 结构 / Layout
 

@@ -90,7 +90,8 @@ async function run() {
     ? (state.lang === "ja" ? "翻译中…（第一次用日语翻译要加载模型，约 10–20 秒）" : "翻译中…") : "转写中…";
   const { ok, data } = await API.transliterate({ text, lang: state.lang, src: state.src });
   if (!ok) { $("#status").textContent = "⚠️ " + data.detail; return; }
-  $("#status").textContent = "";
+  $("#status").textContent = data.unknown && data.unknown.length
+    ? `词典里没有：${data.unknown.join(", ")}，已跳过` : "";
   state.data = data;
   renderResult(data);
   $("#score").classList.add("hidden");
