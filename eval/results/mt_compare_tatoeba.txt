@@ -1,0 +1,15 @@
+Tatoeba zh→X, n = 300: small model vs Qwen2.5-7B-Instruct 4-bit (chrF, max over references)
+  [en] opus-mt-zh-en 63.5 → 7B 67.0  Δ +3.4 [+0.9, +6.1]  · 7B 0.57s/sent · fallback used 5/300
+     她看不起我。 | small: She despises me. | 7B: She looks down on me. | ref: She despises me.
+     不需要。 | small: No need. | 7B: No, I don't need it. | ref: No need.
+     我很穷。 | small: I'm poor. | 7B: I'm very poor. | ref: I'm poor.
+     一箭双雕。 | small: One arrow and two sculptures. | 7B: Kill two birds with one stone. | ref: Kill two birds with one stone.
+     请问您老人家高寿？ | small: How old are you? | 7B: May I ask how old you are? | ref: May I ask how old you are?
+     是木乃伊！ | small: It's the mummies! | 7B: It's a mummy! | ref: It's a mummy!
+  [ja] m2m100_418M 27.7 → 7B 29.1  Δ +1.4 [-0.7, +3.4]  · 7B 0.67s/sent · fallback used 5/300
+     日本的人口比英国多。 | small: 日本の人口はイギリスよりも多い。 | 7B: 日本の人口は英国より多いです。 | ref: 日本人の人口は英国の人口より多い。
+     我相信了你。 | small: 私はあなたを信じました。 | 7B: 信じたよ。 | ref: 私は君を信じました。
+     汤姆是好人。 | small: トムはいい人。 | 7B: トムは好人です。 | ref: トムはいい人だ。
+     我来自中国。 | small: 私は中国出身です。 | 7B: 私は中国から来ました。 | ref: 中国から来ました。
+     你肚子饿吗？ | small: 腹が空いてるの? | 7B: あなたのお腹は空いていますか？ | ref: お腹は空いていますか？
+     哪条路都可以去公园哦。 | small: どんな道でも公園へ行くことができます。 | 7B: どの道でも公園に行けますよ。 | ref: どちらの道でも公園に行けますよ。

@@ -15,3 +15,5 @@ scipy
 # 仅评估脚本需要：eval/build_hanzi_candidates.py (jieba), eval/tone_eval.py (librosa)
 jieba
 librosa
+# 可选：更强的中→英翻译（Apple Silicon），见 README
+# mlx-lm

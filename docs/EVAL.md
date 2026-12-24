@@ -323,3 +323,33 @@
 - 这说明"中文 TTS 念谐音"离真人念谐音差得很远。这些设计（弱读、连读）是否有用，**需要真人跟读实验**才能回答。
 
 **一致性**：`tools/parity_test.py`，Python 和 JS 在 5039 个词、121 个句子（连读开、关各测一次）上 100% 一致。
+
+### 换更强的翻译模型 / Stronger MT（`eval/mt_compare.py`）
+
+**测试集**：travel100，每个模型的 100 句输出都逐句人工标注意思错误（汇总在 `data/eval/travel100_mt_labels.json`）。所有 LLM 用同一个简单提示词，不含测试集里的任何例子，贪心解码。
+
+| 模型 | 大小 | chrF | **意思错误 / 100** | 速度 (M-series Mac) | 典型错误 |
+|---|---|---|---|---|---|
+| opus-mt-zh-en（原来的） | 0.3 GB | 67.9 | 7 | <0.1 s | 说明天 → every day |
+| NLLB-200-distilled-600M | 2.5 GB | 60.6 | ~19 | 1.0 s | 青霉素 → frogs；救命 → "Get out of here!" |
+| Qwen3-0.6B | 1.5 GB | 55.9 | ~18 | 0.18 s | 头疼 → dizzy |
+| Qwen2.5-1.5B-Instruct | 3.1 GB | 67.0 | 9 | 0.30 s | 出口 → export |
+| Qwen3-1.7B | 4.1 GB | 68.2 | 13 | 0.33 s | 救命 → "Oh no!"；救护车被丢掉 |
+| **Qwen2.5-7B-Instruct 4-bit (MLX)** | 4.0 GB | **72.1** | **3** | 0.53 s | 车费 → toll；约会 → date |
+
+**发现**：
+- **chrF 不能代替人工判断**：Qwen3-1.7B 的 chrF 比 opus-mt 还高，但意思错误多一倍，而且错在"救命""救护车"这种最不能错的地方。
+- **2B 以下的模型都不如专门的翻译小模型 opus-mt**；到 7B 才明显更好。
+- **Tatoeba 300 句上的结果一致**（`eval/results/mt_compare_tatoeba.txt`）：
+  - 英语：63.5 → 67.0，Δ +3.4，95% CI [+0.9, +6.1]，显著。
+  - 日语：27.7 → 29.1，Δ +1.4，CI [−0.7, +3.4]，不显著，而且会夹中文词（トムは好人です）。所以**日语仍用 m2m100**。
+- **双模型分歧当报警**（opus 和 Qwen2.5-1.5B 意见不一致就报警）：AUC 0.61，比回译 (0.66) 还差，不采用。
+
+**接入方式**（`backend/translate.py`）：
+- 本地版有模型且装了 mlx-lm 时，中→英改用 7B。
+- 输出里夹着没翻译的汉字时，自动退回 opus-mt。travel100 里有 1 句（地铁站）触发，用上退回后意思错误为 2/100。
+- **回译仍用 opus-mt-en-zh**：用独立的模型核对，同一个模型的错误才不会被它自己的回译掩盖。
+- 修了一个问题：opus-mt 回译多句话时只译第一句，现在按句子切开分别回译。
+- 在线版浏览器跑不动 7B，**仍用 opus-mt**。
+
+*Only the 7B (4-bit) model beats opus-mt on meaning errors (7 → 3); every ≤2B model is worse despite similar chrF. Local app uses it with automatic fallback; online stays on opus-mt.*
