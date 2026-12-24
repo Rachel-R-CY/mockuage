@@ -13,8 +13,8 @@
 | H4 | 辅助可以逐步撤掉 | 同一用户的分数曲线 + 自动降档记录 |
 
 ## 阶段 1：打分 Ground Truth（H3）
-- [ ] `eval/speechocean762.py`：在 speechocean762（中国人读英语，音素级人工评分）上跑 GOP
-- [ ] 指标：phone-level Pearson correlation（GOP vs 人工分）、sentence-level correlation
+- [x] `eval/speechocean762.py`：在 speechocean762（中国人读英语，音素级人工评分）上跑 GOP → 结果见 [EVAL.md](EVAL.md)
+- [x] 指标：phone-level PCC 0.413，AUC 0.860，sentence-level PCC 0.592（零样本 baseline）
 - [ ] 基于数据校准 `gop_to_score` 阈值，替换掉用 macOS TTS 调的经验值
 - [ ] （可选）L2-ARCTIC 普通话说话人：mispronunciation detection 的 precision / recall
 - 成功标准：得到 baseline 数字并写进 `docs/EVAL.md`；校准后相关性高于 baseline
