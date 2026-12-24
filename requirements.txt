@@ -12,3 +12,6 @@ sacremoses
 pypinyin
 sacrebleu
 scipy
+# 仅评估脚本需要：eval/build_hanzi_candidates.py (jieba), eval/tone_eval.py (librosa)
+jieba
+librosa

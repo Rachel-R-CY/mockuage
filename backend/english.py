@@ -9,9 +9,11 @@ import json
 import math
 import os
 import re
+import threading
 from functools import lru_cache
 from pathlib import Path
 
+import tones
 from hanzi_table import HANZI
 
 # 阶段 2：从 Wikidata 人名音译里学到的 P(拼音 | 音素段)，由 eval/translit_learn.py 生成。
@@ -183,7 +185,7 @@ def _syllable_options(onset: str | None, vowel: str, stress: str, coda: str | No
     return out
 
 
-def transliterate_arpa(arpa: list[str], weight: float | None = None) -> list[dict]:
+def transliterate_arpa(arpa: list[str], weight: float | None = None, tone_aware: bool | None = None) -> list[dict]:
     """ARPAbet 列表 → 谐音音节列表 (DP 选总代价最小的切分).
 
     weight：学到的先验的权重；None 时看 USE_LEARNED_PRIOR（默认关，即纯手写规则）。
@@ -265,7 +267,11 @@ def transliterate_arpa(arpa: list[str], weight: float | None = None) -> list[dic
         j = i
     sylls.reverse()
     for s in sylls:
-        s["hanzi"] = STANDALONE_HANZI.get(s["pinyin"], HANZI[s["pinyin"]]) if s["light"] else HANZI[s["pinyin"]]
+        default = STANDALONE_HANZI.get(s["pinyin"], HANZI[s["pinyin"]]) if s["light"] else HANZI[s["pinyin"]]
+        stress = next((phones[k][1] for k in range(s["start"], s["end"]) if is_v[k]), None)
+        # 声调选字：重读音节用第四/一声的字，弱读用半三/二声的字（见 tones.py）
+        s["hanzi"], s["tone"] = tones.pick(s["pinyin"], default, tones.english_role(stress, s["light"]), tone_aware)
+        s["pinyin_mark"] = tones.mark(s["pinyin"], s["tone"])
     return sylls
 
 
@@ -284,10 +290,19 @@ def phone_dangers(phones: list[tuple[str, str]], idx: int) -> list[str]:
     return [d] if d else []
 
 
+_G2P_LOCK = threading.Lock()
+
+
 @lru_cache(maxsize=1)
-def _g2p():
+def _g2p_cached():
     from g2p_en import G2p
     return G2p()
+
+
+def _g2p():
+    # NLTK 的 CMUdict 懒加载不是线程安全的：服务启动预加载和第一个请求同时初始化会崩，所以加锁
+    with _G2P_LOCK:
+        return _g2p_cached()
 
 
 def to_ipa(base: str, stress: str, is_last: bool) -> str:
@@ -300,7 +315,7 @@ def to_ipa(base: str, stress: str, is_last: bool) -> str:
     return ARPA_IPA[base]
 
 
-def analyze(text: str) -> list[dict]:
+def analyze(text: str, tone_aware: bool | None = None) -> list[dict]:
     words = re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", text)
     out = []
     g2p = _g2p()
@@ -309,7 +324,7 @@ def analyze(text: str) -> list[dict]:
         if not arpa:
             continue
         phones = [(re.sub(r"\d", "", p), (re.findall(r"\d", p) or ["1"])[0]) for p in arpa]
-        sylls = transliterate_arpa(arpa)
+        sylls = transliterate_arpa(arpa, tone_aware=tone_aware)
         phone_list = []
         for k, (b, st) in enumerate(phones):
             phone_list.append({"ipa": to_ipa(b, st, k == len(phones) - 1), "arpa": b,
@@ -323,7 +338,8 @@ def analyze(text: str) -> list[dict]:
                         dangers.append(d)
             if s["light"] and phones[s["start"]][0] not in ("N", "NG", "M", "L", "R"):
                 dangers.append("cluster")
-            syll_list.append({"hanzi": s["hanzi"], "pinyin": s["pinyin"], "light": s["light"],
+            syll_list.append({"hanzi": s["hanzi"], "pinyin": s["pinyin"], "pinyin_mark": s["pinyin_mark"],
+                              "tone": s["tone"], "light": s["light"],
                               "phones": list(range(s["start"], s["end"])), "danger": dangers})
         out.append({"text": w, "phones": phone_list, "syllables": syll_list})
     return out

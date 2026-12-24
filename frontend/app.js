@@ -1,4 +1,18 @@
 const $ = (s) => document.querySelector(s);
+// 后端接口：本地版调用 FastAPI；GitHub Pages 在线版由 static-api.js 预先设置 window.MOCKUAGE_API（浏览器内计算）
+const API = window.MOCKUAGE_API || {
+  phrasebook: () => fetch("/api/phrasebook").then((r) => r.json()),
+  transliterate: async (body) => {
+    const r = await fetch("/api/transliterate", {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    });
+    return { ok: r.ok, data: await r.json() };
+  },
+  score: async (fd) => {
+    const r = await fetch("/api/score", { method: "POST", body: fd });
+    return { ok: r.ok, data: await r.json() };
+  },
+};
 const state = { lang: "en", src: "zh", data: null, phrasebook: [] };
 const PLACEHOLDER = { zh: "输入你想说的中文，比如：附近有便宜的餐厅吗？", target: "输入英语 / 日语原文" };
 const TTS_LANG = { en: "en-US", ja: "ja-JP" };
@@ -51,7 +65,7 @@ document.querySelectorAll("#src-seg button").forEach((b) =>
   })
 );
 
-fetch("/api/phrasebook").then((r) => r.json()).then((list) => {
+API.phrasebook().then((list) => {
   state.phrasebook = list;
   const groups = {};
   list.forEach((p, i) => (groups[p.scene] ||= []).push([p, i]));
@@ -74,17 +88,28 @@ async function run() {
   if (!text) return;
   $("#status").textContent = state.src === "zh"
     ? (state.lang === "ja" ? "翻译中…（第一次用日语翻译要加载模型，约 10–20 秒）" : "翻译中…") : "转写中…";
-  const r = await fetch("/api/transliterate", {
-    method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text, lang: state.lang, src: state.src }),
-  });
-  const data = await r.json();
-  if (!r.ok) { $("#status").textContent = "⚠️ " + data.detail; return; }
+  const { ok, data } = await API.transliterate({ text, lang: state.lang, src: state.src });
+  if (!ok) { $("#status").textContent = "⚠️ " + data.detail; return; }
   $("#status").textContent = "";
   state.data = data;
   renderResult(data);
   $("#score").classList.add("hidden");
 }
+
+// ---------- 提示程度：汉字谐音 → 只看拼音 → 只看原文（拐杖逐步撤掉）----------
+const LEVEL_HINT = {
+  hanzi: "字的声调按英语重音选：重读用第四/一声，弱读用低一点的声调",
+  pinyin: "不看汉字，照拼音念，声调提示哪里该重读",
+  text: "只看原文和音标；忘了就点上面的按钮再看一眼",
+};
+function setLevel(level) {
+  state.level = level;
+  localStorage.setItem("mockuage-level", level);
+  document.querySelectorAll("#level-seg button").forEach((x) => x.classList.toggle("on", x.dataset.level === level));
+  $("#sentence").className = "sentence level-" + level;
+  $("#level-hint").textContent = LEVEL_HINT[level];
+}
+document.querySelectorAll("#level-seg button").forEach((b) => b.addEventListener("click", () => setLevel(b.dataset.level)));
 
 // ---------- 功能 1 + 2：谐音 + 危险音 ----------
 function renderResult(d) {
@@ -116,7 +141,7 @@ function renderResult(d) {
     w.syllables.forEach((s) => {
       const c = document.createElement("div");
       c.className = "syl" + (s.light ? " light" : "") + (s.danger.length ? " danger" : "");
-      c.innerHTML = `<span class="hz">${s.hanzi}</span><span class="py">${s.pinyin || ""}</span>`;
+      c.innerHTML = `<span class="hz">${s.hanzi}</span><span class="py">${s.pinyin_mark || s.pinyin || ""}</span>`;
       if (s.danger.length) {
         c.title = s.danger.map((x) => d.dangers[x].title).join("\n");
         c.addEventListener("click", () => focusDanger(s.danger[0]));
@@ -130,6 +155,7 @@ function renderResult(d) {
       `<span class="ipa">/${w.phones.map((p) => p.ipa).join("")}/</span>`);
     sent.append(el);
   });
+  setLevel(state.level || localStorage.getItem("mockuage-level") || "hanzi");
 
   const box = $("#dangers");
   box.innerHTML = "";
@@ -191,9 +217,8 @@ async function submitAudio(blob, name) {
   fd.append("text", state.data.text);
   fd.append("lang", state.lang);
   fd.append("audio", blob, name);
-  const r = await fetch("/api/score", { method: "POST", body: fd });
-  const res = await r.json();
-  if (!r.ok) { $("#rec-status").textContent = "⚠️ " + res.detail; return; }
+  const { ok, data: res } = await API.score(fd);
+  if (!ok) { $("#rec-status").textContent = "⚠️ " + res.detail; return; }
   $("#rec-status").textContent = `录音 ${res.duration}s`;
   renderScore(res);
 }

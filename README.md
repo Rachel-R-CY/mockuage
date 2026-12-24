@@ -6,6 +6,7 @@
 MVP：**普通话母语 → English / 日本語**，实现了三个核心功能：
 
 1. **母语谐音转写**：`ありがとう → 阿里嘎多～`，`very good → 威瑞 古德`。**默认直接输入中文**（你想说的话），先用本地翻译模型译成外语，再给出谐音；同时显示回译，让不懂外语的用户也能确认意思没被译错。常用句用人工核对过的翻译
+   - **声调选字**：同一个拼音按英语重音选字（重读用第四/一声），拼音带调号显示；可以切换"汉字谐音 / 只看拼音 / 只看原文"三档提示
 2. **危险音标红**：普通话里没有的音（th、v、r、æ、が/か 清浊、っ、ら行…）标红，点开看口型提示，并可用 TTS 播放最小对立词对比（think / sink）
 3. **跟读打分**：录音（或上传音频）→ 逐音素打分 → 指出"哪个音念成了什么"，并给出调整建议
 
@@ -60,6 +61,7 @@ get facebook/m2m100_418M m2m100_418M "config.json generation_config.json pytorch
 backend/
   app.py          FastAPI: /api/transliterate（中文输入 → 翻译 → 谐音）, /api/score, /api/phrasebook
   translate.py    本地翻译 + 回译：opus-mt（中↔英）、m2m100_418M（中↔日）
+  tones.py        声调选字（候选字表 hanzi_candidates.json）+ 拼音调号
   english.py      g2p_en → ARPAbet → 音节重组 + cost-based DP → 拼音 → 汉字
   japanese.py     pykakasi → 假名 → mora 查表 → IPA + 汉字（词中 か/た 不送气 → 嘎/多）
   hanzi_table.py  拼音 → 音译用字（新华社译名用字风格）

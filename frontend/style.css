@@ -47,6 +47,14 @@ textarea { width: 100%; font: inherit; font-size: 18px; padding: 12px; border: 1
   text-decoration-thickness: 1.5px; }
 .syl.danger:hover, .syl.active { background: var(--accent-soft); }
 .word .orig { font-size: 17px; margin-top: 4px; font-weight: 600; }
+/* 提示程度 */
+.level-row { margin: 2px 0 4px; }
+.sentence.level-pinyin .syl .hz { display: none; }
+.sentence.level-pinyin .syl .py { font-size: 24px; font-weight: 600; color: var(--ink); min-height: 32px; }
+.sentence.level-pinyin .syl.light .py { font-size: 16px; color: #9aa0a6; font-weight: 500; }
+.sentence.level-pinyin .syl.danger .py { color: var(--accent); text-decoration: underline wavy var(--accent); text-underline-offset: 6px; }
+.sentence.level-text .sylls { display: none; }
+.sentence.level-text .word .orig { font-size: 26px; }
 .word .ipa { font-size: 13px; color: var(--muted); font-family: "Charis SIL", "Doulos SIL", serif; }
 .legend { font-size: 13px; color: var(--muted); display: inline-flex; gap: 6px; align-items: center; }
 .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-left: 8px; }

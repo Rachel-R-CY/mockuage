@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from functools import lru_cache
 
+import tones
 from hanzi_table import HANZI
 
 # 每行：假名 | IPA (空格分隔) | 词首 汉字:拼音 | 词中 汉字:拼音 (空=同词首) | 危险音
@@ -183,7 +184,7 @@ def split_mora(hira: str) -> list[str]:
     return out
 
 
-def analyze(text: str) -> list[dict]:
+def analyze(text: str, tone_aware: bool | None = None) -> list[dict]:
     words = []
     for orig, hira in to_chunks(text):
         phones: list[dict] = []
@@ -242,6 +243,15 @@ def analyze(text: str) -> list[dict]:
                 pending_sokuon = False
             sylls.append({"hanzi": h, "pinyin": py, "light": False,
                           "phones": list(range(start, len(phones))), "danger": dangers})
+        for s in sylls:
+            # 声调选字：日语每拍音高比较平，优先第一声的字（见 tones.py）；长音记号～保留在字后
+            if s["pinyin"]:
+                tail = "～" if s["hanzi"].endswith("～") else ""
+                ch, tone = tones.pick(s["pinyin"], s["hanzi"].rstrip("～"), "flat", tone_aware)
+                s["hanzi"], s["tone"] = ch + tail, tone
+            else:
+                s["tone"] = 0
+            s["pinyin_mark"] = tones.mark(s["pinyin"], s["tone"])
         if phones:
             words.append({"text": orig, "reading": hira, "phones": phones, "syllables": sylls})
     return words

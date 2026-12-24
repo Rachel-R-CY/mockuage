@@ -34,6 +34,15 @@
 
   <section class="card hidden" id="result-card">
     <div class="from hidden" id="from"></div>
+    <div class="row level-row">
+      <span class="hint">提示程度：</span>
+      <div class="seg" id="level-seg" title="练熟了就把拐杖往下撤">
+        <button data-level="hanzi" class="on">汉字谐音</button>
+        <button data-level="pinyin">只看拼音</button>
+        <button data-level="text">只看原文</button>
+      </div>
+      <span class="hint" id="level-hint"></span>
+    </div>
     <div class="sentence" id="sentence"></div>
     <div class="row">
       <button id="play">▶ 标准音</button>

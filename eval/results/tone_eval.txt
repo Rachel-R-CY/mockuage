@@ -1,0 +1,34 @@
+Tone-aware character choice · round-trip pitch on the English-stressed syllable
+hit = highest-pitch syllable is the English primary-stress syllable; prominence = stressed − other syllables (semitones)
+
+[all words] n = 163
+  default  hit 57.7% ± 7.5%   prominence +2.62 ± 0.83 st   phoneme overall 83.6   (n=163)
+  tone     hit 77.8% ± 6.2%   prominence +6.30 ± 0.70 st   phoneme overall 83.9   (n=162)
+  english  hit 70.4% ± 7.1%   prominence +5.02 ± 0.56 st   phoneme overall 95.2   (n=162)
+
+[words whose characters changed] n = 143
+  default  hit 53.1% ± 8.2%   prominence +2.06 ± 0.88 st   phoneme overall 84.0   (n=143)
+  tone     hit 76.1% ± 6.9%   prominence +6.26 ± 0.77 st   phoneme overall 84.3   (n=142)
+  english  hit 68.3% ± 7.6%   prominence +4.84 ± 0.63 st   phoneme overall 94.8   (n=142)
+
+examples (changed):
+  coffee       卡菲       → 喀斐       kā fěi
+  banana       巴娜讷      → 拔娜讷      bá nà nè
+  beautiful    布优特法尔    → 布佑特法尔    bù yòu tè fǎ ěr
+  tomorrow     特马柔      → 特骂柔      tè mà róu
+  computer     克姆普优特    → 可姆普佑特    kě mǔ pǔ yòu tè
+  chocolate    戳克勒特     → 戳克乐特     chuō kè lè tè
+  hospital     哈斯比特尔    → 哈斯碧特尔    hā sī bì tè ěr
+  museum       姆优西耶姆    → 姆有西野姆    mǔ yǒu xī yě mǔ
+  police       帕里斯      → 爬利斯      pá lì sī
+  ticket       提克特      → 替可特      tì kě tè
+  station      斯代申      → 斯代审      sī dài shěn
+  photo        否头       → 否偷       fǒu tōu
+  again        厄根       → 俄根       é gēn
+  hello        赫楼       → 河漏       hé lòu
+  problem      普拉布勒姆    → 普腊布乐姆    pǔ là bù lè mǔ
+  passport     帕斯博尔特    → 帕斯波尔特    pà sī bō ěr tè
+  dinner       迪讷       → 地讷       dì nè
+  yesterday    耶斯德代     → 叶斯德代     yè sī dé dài
+  umbrella     厄姆布热勒    → 俄姆布热乐    é mǔ bù rè lè
+  pharmacy     法尔马西     → 伐尔马席     fá ěr mǎ xí

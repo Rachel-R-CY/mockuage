@@ -30,11 +30,14 @@ app = FastAPI(title="Mockuage", description="用母语的发音去念外语 — 
 def _warmup():
     # 后台预加载打分模型 (~1.2 GB) 和 G2P，避免第一次请求等待
     def run():
-        english.analyze("hello")
-        japanese.analyze("こんにちは")
-        scoring.load_model()
+        steps = [lambda: english.analyze("hello"), lambda: japanese.analyze("こんにちは"), scoring.load_model]
         if translate.available("en"):
-            translate.zh_to("你好", "en")  # 英语翻译模型很小，顺便预加载；日语模型 (1.9 GB) 第一次用到时再加载
+            steps.append(lambda: translate.zh_to("你好", "en"))  # 英语翻译模型小，顺便预加载；日语 (1.9 GB) 用到时再加载
+        for step in steps:  # 每一步单独 try：一步失败不影响后面的预加载，请求时还会按需加载
+            try:
+                step()
+            except Exception as e:  # noqa: BLE001
+                print(f"[warmup] {e!r}", flush=True)
     threading.Thread(target=run, daemon=True).start()
 
 
