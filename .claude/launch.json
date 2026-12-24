@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "huayin",
+      "runtimeExecutable": "/Users/rachelruan/Desktop/huayin/run.sh",
+      "runtimeArgs": [],
+      "port": 8000
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+[
+  {"scene": "寒暄", "zh": "谢谢", "en": "Thank you", "ja": "ありがとう"},
+  {"scene": "寒暄", "zh": "你好", "en": "Hello", "ja": "こんにちは"},
+  {"scene": "寒暄", "zh": "早上好", "en": "Good morning", "ja": "おはようございます"},
+  {"scene": "寒暄", "zh": "不好意思", "en": "Excuse me", "ja": "すみません"},
+  {"scene": "寒暄", "zh": "很高兴认识你", "en": "Nice to meet you", "ja": "はじめまして"},
+  {"scene": "寒暄", "zh": "再见", "en": "Goodbye", "ja": "さようなら"},
+  {"scene": "点餐", "zh": "我想要一杯咖啡", "en": "I would like a cup of coffee", "ja": "コーヒーをください"},
+  {"scene": "点餐", "zh": "这个多少钱", "en": "How much is this", "ja": "これはいくらですか"},
+  {"scene": "点餐", "zh": "请结账", "en": "Check please", "ja": "お会計お願いします"},
+  {"scene": "点餐", "zh": "非常好吃", "en": "This is very good", "ja": "とてもおいしいです"},
+  {"scene": "问路", "zh": "洗手间在哪里", "en": "Where is the bathroom", "ja": "トイレはどこですか"},
+  {"scene": "问路", "zh": "车站在哪里", "en": "Where is the station", "ja": "駅はどこですか"},
+  {"scene": "问路", "zh": "请再说一遍", "en": "Could you say that again", "ja": "もう一度お願いします"},
+  {"scene": "旅游", "zh": "我想去这里", "en": "I want to go here", "ja": "ここに行きたいです"},
+  {"scene": "旅游", "zh": "可以拍照吗", "en": "Can I take a photo", "ja": "写真を撮ってもいいですか"},
+  {"scene": "寒暄", "zh": "请稍等", "en": "Just a moment please", "ja": "ちょっと待ってください"},
+  {"scene": "练习", "zh": "我觉得这很好", "en": "I think this is very good", "ja": "これはとてもいいと思います"}
+]

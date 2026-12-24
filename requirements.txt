@@ -1,0 +1,8 @@
+fastapi
+uvicorn[standard]
+python-multipart
+torch
+transformers
+numpy
+g2p_en
+pykakasi
