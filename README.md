@@ -11,7 +11,7 @@ MVP：**普通话母语 → English / 日本語**，实现了三个核心功能�
 
 技术方案见 [docs/DESIGN.md](docs/DESIGN.md)，路线图见 [docs/ROADMAP.md](docs/ROADMAP.md)。
 
-项目介绍页：https://rachel-r-cy.github.io/huayin/
+项目介绍页：https://rachel-r-cy.github.io/mockuage/
 
 ![跟读打分](docs/assets/en_score.png)
 
