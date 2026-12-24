@@ -125,6 +125,16 @@ def gop_to_score(gop: float) -> int:
     return int(round(100 * float(np.exp(gop / 2.5))))
 
 
+# 产品规则（"接近母语"标准）：模型明确听到这些已知的"中式替换"时，不管校准分多少都提示。
+# speechocean762 的标注员基本接受这些替换（见 docs/EVAL.md），所以这条规则无法用它验证。
+SUBSTITUTIONS = {
+    # English
+    "θ": {"s", "f", "t"}, "ð": {"d", "z", "t"}, "v": {"w", "b", "f"}, "ɹ": {"l"}, "l": {"ɹ", "n"},
+    "æ": {"ɛ", "e", "a"}, "ɪ": {"i", "iː"}, "ʊ": {"u", "uː"}, "z": {"s", "ts"},
+    # Japanese
+    "ɡ": {"k"}, "d": {"t"}, "b": {"p"}, "ɾ": {"l"}, "ts": {"s"}, "ɸ": {"f"},
+}
+
 CALIBRATION_PATH = Path(__file__).resolve().parent / "calibration.json"
 
 
@@ -227,10 +237,11 @@ def score(audio: bytes, words: list[dict]) -> dict:
             gop = min(x[0] for x in r)
             heard = next((x[1] for x in r if x[1]), None)
             sc, flag = calibrate(p["ipa"], gop, bool(p.get("danger")))
+            rule = bool(p.get("danger")) and heard in SUBSTITUTIONS.get(p["ipa"], ())
             frames = [f for x in r for f in x[2]]
             t0 = frames[0] * 0.02 if frames else None
-            pres.append({"ipa": p["ipa"], "score": sc, "flag": flag, "gop": round(gop, 3),
-                         "heard": heard if flag else None, "t": t0})
+            pres.append({"ipa": p["ipa"], "score": sc, "flag": flag or rule, "rule": rule, "gop": round(gop, 3),
+                         "heard": heard if (flag or rule) else None, "heard_raw": heard, "t": t0})
             all_scores.append(sc)
         sres, sflags = [], []
         for s in w["syllables"]:

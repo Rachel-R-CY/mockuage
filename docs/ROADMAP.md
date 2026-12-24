@@ -16,7 +16,8 @@
 - [x] `eval/speechocean762.py`：在 speechocean762（中国人读英语，音素级人工评分）上跑 GOP → 结果见 [EVAL.md](EVAL.md)
 - [x] 指标：phone-level PCC 0.413，AUC 0.843，sentence-level PCC 0.592（零样本 baseline）
 - [x] 基于数据校准（`eval/calibrate.py`）：PCC 0.376→0.484，被提示比例 25.5%→5.1%
-- [ ] 产品决定：危险音按"听得懂"还是"接近母语"标准提示（见 EVAL.md 发现 2）
+- [x] 产品决定：危险音按"接近母语"标准，加已知中式替换规则（见 EVAL.md）
+- [ ] 用真人录音 / L2-ARCTIC 验证替换规则的误报
 - [ ] （可选）L2-ARCTIC 普通话说话人：mispronunciation detection 的 precision / recall
 - 成功标准：得到 baseline 数字并写进 `docs/EVAL.md`；校准后相关性高于 baseline
 
