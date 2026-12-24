@@ -42,7 +42,8 @@ mkdir -p models/xlsr53-espeak && cd models/xlsr53-espeak && for f in config.json
 ## 部署 / Deploy
 
 - 项目介绍页：GitHub Pages，从 `main` 分支的 `/docs` 目录发布
-- 完整 demo：Hugging Face Spaces（Docker）。建好 Space 后运行 `deploy/push_space.sh <hf-user>/<space-name>`
+- 演示视频：`docs/assets/demo.mp4`，嵌在项目介绍页里
+- 在线完整 demo：暂未部署。Hugging Face 的 Docker Space 需要付费账单；`Dockerfile` 和 `deploy/push_space.sh <hf-user>/<space-name>` 已备好，开通后可直接用
 
 ## 结构 / Layout
 

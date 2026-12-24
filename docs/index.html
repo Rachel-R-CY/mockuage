@@ -54,11 +54,19 @@
     <p class="lead">用母语的发音去念任何外语 —— 帮你开口的拐杖，用熟了就慢慢撤掉。</p>
     <p class="lead-en">Read any foreign language with your native-language sounds, then let the crutch fade away.</p>
     <div class="btns">
-      <a class="btn primary disabled" id="demo-link" href="#">在线 Demo（部署中）</a>
+      <a class="btn primary" href="#demo">▶ 演示视频 Demo</a>
       <a class="btn" href="https://github.com/Rachel-R-CY/mockuage">GitHub 源码</a>
       <a class="btn" href="https://github.com/Rachel-R-CY/mockuage/blob/main/docs/DESIGN.md">技术方案 Design</a>
     </div>
   </header>
+
+  <section id="demo">
+    <h2>演示 <small>Demo · 32 秒，无声</small></h2>
+    <p class="sub">输入句子 → 谐音转写与危险音 → 上传一段"中文腔"录音 → 逐音素打分；然后切换到日语。录音用的是 macOS 中文语音念谐音字。完整 demo 可按 <a href="https://github.com/Rachel-R-CY/mockuage#运行--run">README</a> 在本地运行。</p>
+    <video src="assets/demo.mp4" controls muted loop playsinline preload="metadata"
+      poster="assets/demo_poster.jpg"
+      style="width:100%;border-radius:14px;border:1px solid var(--line);background:#fff"></video>
+  </section>
 
   <section>
     <h2>三个核心功能 <small>MVP · 普通话 → English / 日本語</small></h2>
