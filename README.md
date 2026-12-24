@@ -9,7 +9,11 @@ MVP：**普通话母语 → English / 日本語**，实现了三个核心功能�
 2. **危险音标红**：普通话里没有的音（th、v、r、æ、が/か 清浊、っ、ら行…）标红，点开看口型提示，并可用 TTS 播放最小对立词对比（think / sink）
 3. **跟读打分**：录音（或上传音频）→ 逐音素打分 → 指出"哪个音念成了什么"，并给出调整建议
 
-技术方案见 [docs/DESIGN.md](docs/DESIGN.md)。
+技术方案见 [docs/DESIGN.md](docs/DESIGN.md)，路线图见 [docs/ROADMAP.md](docs/ROADMAP.md)。
+
+项目介绍页：https://rachel-r-cy.github.io/huayin/
+
+![跟读打分](docs/assets/en_score.png)
 
 ## 运行 / Run
 
@@ -34,6 +38,11 @@ mkdir -p models/xlsr53-espeak && cd models/xlsr53-espeak && for f in config.json
 ```
 
 接口文档在 http://localhost:8000/docs 。
+
+## 部署 / Deploy
+
+- 项目介绍页：GitHub Pages，从 `main` 分支的 `/docs` 目录发布
+- 完整 demo：Hugging Face Spaces（Docker）。建好 Space 后运行 `deploy/push_space.sh <hf-user>/<space-name>`
 
 ## 结构 / Layout
 

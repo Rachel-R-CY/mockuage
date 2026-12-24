@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>华音 Huayin · Read any language with your native sounds</title>
+<meta name="description" content="华音 Huayin：用母语的发音去念外语。谐音转写、危险音标注、音素级跟读打分。">
+<style>
+  :root { --bg:#f7f5f0; --card:#fff; --ink:#1f2328; --muted:#6b7280; --line:#e7e3da; --accent:#b4442f; --soft:#fbe9e5; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font:17px/1.7 -apple-system,"PingFang SC","Hiragino Sans","Helvetica Neue",sans-serif; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 22px; }
+  header { padding:64px 0 28px; }
+  .logo { font-size:48px; font-weight:800; color:var(--accent); letter-spacing:3px; margin:0; }
+  .logo small { font-size:22px; color:var(--muted); letter-spacing:0; margin-left:10px; font-weight:600; }
+  .lead { font-size:21px; margin:10px 0 4px; }
+  .lead-en { color:var(--muted); margin:0; }
+  .btns { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+  .btn { display:inline-block; padding:10px 18px; border-radius:10px; text-decoration:none; font-weight:600;
+    border:1px solid var(--line); color:var(--ink); background:#fff; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .btn.disabled { opacity:.55; pointer-events:none; }
+  section { padding:28px 0; }
+  h2 { font-size:24px; margin:0 0 6px; }
+  h2 small { font-size:15px; color:var(--muted); font-weight:500; margin-left:8px; }
+  .sub { color:var(--muted); margin:0 0 18px; }
+  .feat { display:grid; gap:22px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px; }
+  .card h3 { margin:0 0 4px; font-size:19px; }
+  .card h3 .n { color:var(--accent); margin-right:8px; }
+  .card p { margin:4px 0 14px; color:#374151; }
+  .card img { width:100%; border-radius:10px; border:1px solid var(--line); display:block; }
+  .eg { font-size:15px; background:var(--soft); color:var(--accent); padding:2px 8px; border-radius:6px; }
+  table { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; font-size:15px; }
+  th, td { padding:10px 12px; border-bottom:1px solid var(--line); text-align:left; }
+  th { background:#f1ede4; font-weight:600; }
+  td.num { font-variant-numeric:tabular-nums; font-weight:700; }
+  .good { color:#2f855a; } .bad { color:#c53030; }
+  .pipe { font-family:ui-monospace,Menlo,monospace; font-size:14px; background:#fff; border:1px solid var(--line);
+    border-radius:12px; padding:16px; overflow-x:auto; white-space:pre; line-height:1.6; }
+  .stack { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
+  .stack div { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; font-size:15px; }
+  .stack b { display:block; margin-bottom:2px; }
+  ol.road { padding-left:20px; } ol.road li { margin:6px 0; }
+  footer { color:var(--muted); font-size:14px; padding:30px 0 50px; border-top:1px solid var(--line); margin-top:20px; }
+  a { color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 class="logo">华音<small>Huayin</small></h1>
+    <p class="lead">用母语的发音去念任何外语 —— 帮你开口的拐杖，用熟了就慢慢撤掉。</p>
+    <p class="lead-en">Read any foreign language with your native-language sounds, then let the crutch fade away.</p>
+    <div class="btns">
+      <a class="btn primary disabled" id="demo-link" href="#">在线 Demo（部署中）</a>
+      <a class="btn" href="https://github.com/Rachel-R-CY/huayin">GitHub 源码</a>
+      <a class="btn" href="https://github.com/Rachel-R-CY/huayin/blob/main/docs/DESIGN.md">技术方案 Design</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>三个核心功能 <small>MVP · 普通话 → English / 日本語</small></h2>
+    <p class="sub">MVP 支持普通话母语者学英语和日语。</p>
+    <div class="feat">
+      <div class="card">
+        <h3><span class="n">01</span>母语谐音转写 · Native-sound transliteration</h3>
+        <p>外语 → IPA 音素 → 按普通话音节结构重组 → 汉字谐音。例：<span class="eg">ありがとう → 阿里嘎多～</span>
+          <span class="eg">very good → 威瑞 古德</span>。也可以从常用句里选一句中文，直接得到外语原文和谐音。</p>
+        <img src="assets/en_transliterate.png" alt="英语谐音转写与危险音标注">
+      </div>
+      <div class="card">
+        <h3><span class="n">02</span>危险音标红 · Danger sounds</h3>
+        <p>普通话里没有的音（th、v、r、æ，日语的清浊、ら行、促音、长音……）用红色波浪线标出。点开有口型提示，还能用 TTS 播放最小对立词（如 think / sink、かき / がき）做对比。</p>
+        <img src="assets/ja_transliterate.png" alt="日语谐音与危险音卡片">
+      </div>
+      <div class="card">
+        <h3><span class="n">03</span>跟读打分 · Phoneme-level scoring</h3>
+        <p>录音后逐音素打分，并指出每个音被听成了什么，再给出调整建议。下图是用中文语音念谐音字"威尔 伊兹 德 巴斯如姆"的结果：th→s、ð→t、æ→ɑ 都被找了出来。</p>
+        <img src="assets/en_score.png" alt="跟读打分结果">
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>技术流程 <small>Pipeline</small></h2>
+    <div class="pipe">外语文本 ─► G2P (g2p_en / pykakasi) ─► IPA 音素
+                         ├─► 音节重组 + cost-based DP ─► 拼音 ─► 汉字谐音      (功能 1)
+                         ├─► 音素库差集 + 规则 ─► 危险音 + 口型提示            (功能 2)
+                         └─► 期望音素序列
+用户录音 ─► wav2vec2 phoneme CTC ─► CTC forced alignment ─► GOP ─► 逐音素反馈 (功能 4)</div>
+    <div class="stack" style="margin-top:14px">
+      <div><b>G2P</b>英语 CMUdict + 神经网络 OOV；日语汉字→假名后 mora 查表</div>
+      <div><b>谐音映射</b>规则 + 代价最小化 DP，每个字可追溯到音素，可解释、离线</div>
+      <div><b>打分模型</b>wav2vec2-xlsr-53-espeak：多语种，直接输出 IPA</div>
+      <div><b>对齐 + GOP</b>自写 CTC Viterbi 对齐；GOP = 期望音素与最强竞争音素的对数概率差</div>
+      <div><b>后端 / 前端</b>FastAPI；原生 HTML/JS，Web Speech API 做 TTS</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>初步验证 <small>Sanity check</small></h2>
+    <p class="sub">用 macOS 系统 TTS 生成"标准发音"和"中文腔"（中文语音念谐音字）做对照。下一步会在有人工音素级评分的公开数据集上做正式评估。</p>
+    <table>
+      <tr><th>句子</th><th>标准发音</th><th>中文腔</th><th>抓到的问题</th></tr>
+      <tr><td>thank you</td><td class="num good">95</td><td class="num bad">40</td><td>th→s, æ→a</td></tr>
+      <tr><td>very good</td><td class="num good">100</td><td class="num bad">23</td><td>v→w, d→t, ʊ→u</td></tr>
+      <tr><td>Where is the bathroom</td><td class="num good">99</td><td class="num bad">32</td><td>ð→t, ɪ→i, θ→s</td></tr>
+      <tr><td>ありがとう</td><td class="num good">87</td><td class="num bad">42</td><td>ら→l, が→か</td></tr>
+      <tr><td>トイレはどこですか</td><td class="num good">92</td><td class="num bad">38</td><td>ら→l</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>路线图 <small>Roadmap</small></h2>
+    <ol class="road">
+      <li><b>打分 Ground Truth</b>：在 speechocean762（中国人读英语，音素级人工评分）上评估并校准 GOP</li>
+      <li><b>数据驱动的谐音映射</b>：从音译对照数据中学习"音素 → 拼音"的代价</li>
+      <li><b>自适应淡出</b>：每个音素的掌握度用 Bayesian Knowledge Tracing 更新，自动从完整谐音降到只剩原文</li>
+      <li><b>用户测试</b>：小规模多日练习，记录学习曲线</li>
+    </ol>
+  </section>
+
+  <footer>华音 Huayin · by Chenyun Ruan · <a href="https://github.com/Rachel-R-CY/huayin">GitHub</a></footer>
+</div>
+</body>
+</html>
