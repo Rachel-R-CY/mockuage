@@ -75,7 +75,7 @@
       <div class="card">
         <h3><span class="n">01</span>母语谐音转写 · Native-sound transliteration</h3>
         <p>外语 → IPA 音素 → 按普通话音节结构重组 → 汉字谐音。例：<span class="eg">ありがとう → 阿里嘎多～</span>
-          <span class="eg">very good → 威瑞 古德</span>。也可以从常用句里选一句中文，直接得到外语原文和谐音。</p>
+          <span class="eg">very good → 威瑞 古德</span>。<b>直接输入你想说的中文</b>：本地模型翻译成外语，再给出谐音，并显示回译让你确认意思没被译错。</p>
         <img src="assets/en_transliterate.png?v=2" alt="英语谐音转写与危险音标注">
       </div>
       <div class="card">
@@ -135,7 +135,7 @@
     <h2>路线图 <small>Roadmap</small></h2>
     <ol class="road">
       <li><b>打分 Ground Truth</b> ✅：在 speechocean762 上评估并校准 GOP（见上方表格）</li>
-      <li><b>数据驱动的谐音映射</b>：从音译对照数据中学习"音素 → 拼音"的代价</li>
+      <li><b>数据驱动的谐音映射</b> ✅：用 EM 从 8,566 个人名音译里学"音素 → 拼音"。和官方译名更一致（SER 0.61 → 0.38），但往返可懂度反而下降（82.8 → 78.6）：官方译名按拼写来、会省略辅音，所以 App 保留手写规则。详见 <a href="https://github.com/Rachel-R-CY/mockuage/blob/main/docs/EVAL.md">EVAL.md</a></li>
       <li><b>自适应淡出</b>：每个音素的掌握度用 Bayesian Knowledge Tracing 更新，自动从完整谐音降到只剩原文</li>
       <li><b>用户测试</b>：小规模多日练习，记录学习曲线</li>
     </ol>

@@ -19,9 +19,13 @@
         <button data-lang="en" class="on">English</button>
         <button data-lang="ja">日本語</button>
       </div>
-      <select id="phrase"><option value="">📒 常用句（输入中文 → 外语）</option></select>
+      <div class="seg" id="src-seg" title="你输入的是什么语言">
+        <button data-src="zh" class="on">我说中文</button>
+        <button data-src="target">直接输外语</button>
+      </div>
+      <select id="phrase"><option value="">📒 常用句</option></select>
     </div>
-    <textarea id="text" rows="2" placeholder="输入英语 / 日语原文，或从常用句里选一句中文">Thank you</textarea>
+    <textarea id="text" rows="2" placeholder="输入你想说的中文，比如：附近有便宜的餐厅吗？">洗手间在哪里</textarea>
     <div class="row">
       <button class="primary" id="go">转写 Transliterate</button>
       <span class="hint" id="status"></span>

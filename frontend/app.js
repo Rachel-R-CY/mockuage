@@ -1,5 +1,6 @@
 const $ = (s) => document.querySelector(s);
-const state = { lang: "en", data: null, phrasebook: [] };
+const state = { lang: "en", src: "zh", data: null, phrasebook: [] };
+const PLACEHOLDER = { zh: "输入你想说的中文，比如：附近有便宜的餐厅吗？", target: "输入英语 / 日语原文" };
 const TTS_LANG = { en: "en-US", ja: "ja-JP" };
 
 // ---------- TTS (Web Speech API) ----------
@@ -25,10 +26,28 @@ document.querySelectorAll("#lang-seg button").forEach((b) =>
     document.querySelectorAll("#lang-seg button").forEach((x) => x.classList.remove("on"));
     b.classList.add("on");
     state.lang = b.dataset.lang;
-    const p = state.phrasebook[$("#phrase").value];
-    if (p) $("#text").value = p[state.lang];
-    else $("#text").value = state.lang === "en" ? "Thank you" : "ありがとう";
+    if (state.src === "target") {  // 中文输入时保留原句，只换目标语言
+      const p = state.phrasebook[$("#phrase").value];
+      $("#text").value = p ? p[state.lang] : state.lang === "en" ? "Thank you" : "ありがとう";
+    }
     run();
+  })
+);
+
+// 输入方式：中文（默认，先翻译）/ 直接输外语
+function setSrc(src) {
+  state.src = src;
+  document.querySelectorAll("#src-seg button").forEach((x) => x.classList.toggle("on", x.dataset.src === src));
+  $("#text").placeholder = PLACEHOLDER[src];
+}
+document.querySelectorAll("#src-seg button").forEach((b) =>
+  b.addEventListener("click", () => {
+    if (b.dataset.src === state.src) return;
+    // 切换时把当前句子换成另一种语言的版本，方便对照
+    const d = state.data;
+    if (d && d.text) $("#text").value = b.dataset.src === "target" ? d.text : d.translated_from || "";
+    setSrc(b.dataset.src);
+    $("#text").focus();
   })
 );
 
@@ -45,7 +64,7 @@ fetch("/api/phrasebook").then((r) => r.json()).then((list) => {
 });
 $("#phrase").addEventListener("change", () => {
   const p = state.phrasebook[$("#phrase").value];
-  if (p) { $("#text").value = p.zh; run(); }
+  if (p) { setSrc("zh"); $("#text").value = p.zh; run(); }
 });
 $("#go").addEventListener("click", run);
 $("#text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); run(); } });
@@ -53,10 +72,11 @@ $("#text").addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shif
 async function run() {
   const text = $("#text").value.trim();
   if (!text) return;
-  $("#status").textContent = "转写中…";
+  $("#status").textContent = state.src === "zh"
+    ? (state.lang === "ja" ? "翻译中…（第一次用日语翻译要加载模型，约 10–20 秒）" : "翻译中…") : "转写中…";
   const r = await fetch("/api/transliterate", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text, lang: state.lang }),
+    body: JSON.stringify({ text, lang: state.lang, src: state.src }),
   });
   const data = await r.json();
   if (!r.ok) { $("#status").textContent = "⚠️ " + data.detail; return; }
@@ -71,8 +91,20 @@ function renderResult(d) {
   $("#result-card").classList.remove("hidden");
   $("#practice-card").classList.remove("hidden");
   const from = $("#from");
-  if (d.translated_from) { from.textContent = `中文「${d.translated_from}」→ ${d.text}`; from.classList.remove("hidden"); }
-  else from.classList.add("hidden");
+  const t = d.translation;
+  if (t) {
+    from.innerHTML = "";
+    const main = document.createElement("div");
+    main.textContent = `中文「${t.source}」→ ${t.text}`;
+    from.append(main);
+    const note = document.createElement("div");
+    note.className = "back";
+    if (t.engine === "phrasebook") note.textContent = "✓ 常用句，翻译经过人工核对";
+    else note.textContent = `回译：「${t.back}」 · 机器翻译 (${t.engine})，请看回译确认意思没变`
+      + (d.lang === "ja" ? "。日语翻译是实验性的，质量较弱，重要的话（如过敏）请换种说法再试" : "");
+    from.append(note);
+    from.classList.remove("hidden");
+  } else from.classList.add("hidden");
 
   const sent = $("#sentence");
   sent.innerHTML = "";

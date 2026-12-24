@@ -5,10 +5,56 @@
 """
 from __future__ import annotations
 
+import json
+import math
+import os
 import re
 from functools import lru_cache
+from pathlib import Path
 
 from hanzi_table import HANZI
+
+# 阶段 2：从 Wikidata 人名音译里学到的 P(拼音 | 音素段)，由 eval/translit_learn.py 生成。
+# 只用来给同一段音素的候选拼法排序，不改变"每个音都要有字"的结构（避免学到人名音译里的吞音）。
+PRIOR_PATH = Path(__file__).resolve().parent / "translit_model.json"
+
+
+@lru_cache(maxsize=1)
+def _prior() -> tuple[dict[str, dict[str, float]], float]:
+    """返回 ({段: {拼音: 相对代价}}, 默认权重)。相对代价 = −log P(拼音|段) − min，最优拼法为 0。"""
+    if not PRIOR_PATH.exists():
+        return {}, 0.0
+    m = json.loads(PRIOR_PATH.read_text(encoding="utf-8"))
+    by_seg: dict[str, dict[str, float]] = {}
+    for k, p in m["theta"].items():
+        seg, syl = k.split("|")
+        by_seg.setdefault(seg, {})[syl] = p
+    out = {}
+    for seg, d in by_seg.items():
+        tot = sum(d.values())
+        nl = {syl: -math.log(p / tot) for syl, p in d.items()}
+        lo = min(nl.values())
+        out[seg] = {syl: v - lo for syl, v in nl.items()}
+    return out, float(m.get("hybrid_weight", 0.0))
+
+
+FRONT_END = {"IY", "IH", "EY", "AY", "OY"}  # 以 i 结尾的元音
+BACK_END = {"UW", "UH", "OW", "AW"}  # 以 u 结尾的元音
+# App 默认不用学到的先验：往返可懂度评估里，学官方译名会让谐音念出来更不像英语
+# （手写 82.8 > 混合 81.7 > 纯学习 78.6 > 官方译名 77.6，见 docs/EVAL.md 阶段 2）。
+USE_LEARNED_PRIOR = os.environ.get("MOCKUAGE_LEARNED_PRIOR") == "1"
+RERANK_ONLY = True
+# 人名音译惯例把英语 r 译成 l（里、拉、罗），而 ɹ→l 正是打分要标红的危险替换。
+# 谐音拐杖不能教用户念错，所以含 R 的段不用先验，保留手写规则的 r 类拼法。
+PRIOR_SKIP = {"R"}
+PRIOR_FLOOR = 6.0  # 段见过、但这个拼法在数据里从没出现过时的相对代价
+
+
+def prior_cost(seg: str, py: str) -> float:
+    d = _prior()[0].get(seg)
+    if d is None:
+        return 0.0
+    return d.get(py, PRIOR_FLOOR)
 
 ARPA_IPA = {
     "AA": "ɑː", "AE": "æ", "AH": "ʌ", "AO": "ɔː", "AW": "aʊ", "AY": "aɪ", "EH": "ɛ", "ER": "ɚ",
@@ -18,17 +64,18 @@ ARPA_IPA = {
     "TH": "θ", "V": "v", "W": "w", "Y": "j", "Z": "z", "ZH": "ʒ",
 }
 VOWELS = {"AA", "AE", "AH", "AO", "AW", "AY", "EH", "ER", "EY", "IH", "IY", "OW", "OY", "UH", "UW"}
-NASAL_CODA = {"N": ("n", 0.0), "NG": ("ng", 0.0), "M": ("n", 1.2)}
+NASAL_CODA = {"N": ("n", 0.0), "NG": ("ng", 0.0), "M": ("n", 2.0)}  # m→n 会丢掉闭唇，尽量用"姆"
 
 # 辅音 → 声母候选 (initial, cost)
 ONSET = {
-    "P": [("p", 0)], "B": [("b", 0)], "T": [("t", 0)], "D": [("d", 0)], "K": [("k", 0)], "G": [("g", 0)],
+    "P": [("p", 0)], "B": [("b", 0)], "T": [("t", 0)], "D": [("d", 0)], "K": [("k", 0), ("q", 0.4)], "G": [("g", 0), ("j", 0.4)],
     "F": [("f", 0)], "V": [("w", 0.6), ("f", 0.8)], "TH": [("s", 0.8), ("x", 1.0)],
     "DH": [("d", 0.8), ("z", 1.0)], "S": [("s", 0), ("x", 0.3)], "Z": [("z", 0.3), ("s", 0.5), ("x", 0.6)],
     "SH": [("sh", 0), ("x", 0.3)], "ZH": [("r", 0.5), ("sh", 0.6)], "CH": [("ch", 0), ("q", 0.3)],
-    "JH": [("zh", 0.3), ("j", 0.2)], "HH": [("h", 0)], "M": [("m", 0)], "N": [("n", 0)], "NG": [("n", 0.5)],
+    "JH": [("zh", 0.3), ("j", 0.2)], "HH": [("h", 0), ("x", 0.4)], "M": [("m", 0)], "N": [("n", 0)], "NG": [("n", 0.5)],
     "L": [("l", 0)], "R": [("r", 0.5), ("l", 0.8)], "W": [("w", 0)], "Y": [("y", 0)],
 }
+# K/G/HH 的 q/j/x 候选：普通话没有 ki/gi/hi，否则 Vicky 会被拆成"威克伊"（规则修复，见 EVAL.md 阶段 2）
 # s/p/t/k 之后英语不送气：sp→b, st→d, sk→g
 DEASPIRATE = {"P": "b", "T": "d", "K": "g"}
 
@@ -136,9 +183,15 @@ def _syllable_options(onset: str | None, vowel: str, stress: str, coda: str | No
     return out
 
 
-def transliterate_arpa(arpa: list[str]) -> list[dict]:
-    """ARPAbet 列表 → 谐音音节列表 (DP 选总代价最小的切分)."""
+def transliterate_arpa(arpa: list[str], weight: float | None = None) -> list[dict]:
+    """ARPAbet 列表 → 谐音音节列表 (DP 选总代价最小的切分).
+
+    weight：学到的先验的权重；None 时看 USE_LEARNED_PRIOR（默认关，即纯手写规则）。
+    """
+    if weight is None:
+        weight = _prior()[1] if USE_LEARNED_PRIOR else 0.0
     phones = [(re.sub(r"\d", "", p), (re.findall(r"\d", p) or ["1"])[0]) for p in arpa]
+    toks = ["AX" if (b == "AH" and st == "0") else b for b, st in phones]
     n = len(phones)
     INF = float("inf")
     best = [INF] * (n + 1)
@@ -178,9 +231,26 @@ def transliterate_arpa(arpa: list[str]) -> list[dict]:
                     phones[i][0] if onset_len else None, phones[v][0], phones[v][1],
                     phones[v + 1][0] if coda_len else None, prev,
                 )
-                if not opts:
+                glide_opts = []
+                if onset_len == 0 and i > 0 and is_v[i - 1]:
+                    # 元音连续时加过渡音：i 类元音后用 y，u 类元音后用 w（India → 因迪亚，不是 因迪阿）
+                    g = "Y" if phones[i - 1][0] in FRONT_END else "W" if phones[i - 1][0] in BACK_END else None
+                    if g:
+                        glide_opts = _syllable_options(g, phones[v][0], phones[v][1],
+                                                       phones[v + 1][0] if coda_len else None, None)
+                if not opts and not glide_opts:
                     continue
-                c, py = min(opts)
+                if glide_opts:
+                    # 加过渡音不算 hiatus，用 −0.3 抵消下面统一加的 hiatus 惩罚
+                    opts = list(opts) + [(c - 0.3 + 0.05, py) for c, py in glide_opts]
+                if weight and not any(t in PRIOR_SKIP for t in toks[i:end]):
+                    # 先验只决定这一段用哪种拼法；切分仍按手写代价（RERANK_ONLY=False 时先验也参与切分）
+                    seg = " ".join(toks[i:end])
+                    c, py, = min(opts, key=lambda o: o[0] + weight * prior_cost(seg, o[1]))
+                    if not RERANK_ONLY:
+                        c += weight * prior_cost(seg, py)
+                else:
+                    c, py = min(opts)
                 if onset_len == 0 and i > 0 and is_v[i - 1]:
                     c += 0.3  # 元音连续 (hiatus) 轻微惩罚
                 if best[i] + c < best[end]:

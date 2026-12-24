@@ -147,7 +147,7 @@ mockuage/
 | TTS | Web Speech API | 见第 4 节 |
 | 环境 | `venv --system-site-packages`（复用本机已装 torch 2.11） | 少下载、隔离新依赖 |
 | 模型文件 | 放在 `models/`（已 gitignore） | 1.2 GB 不进 git |
-| 中文→外语翻译 | MVP 用内置常用句 phrasebook；之后可接 LLM / MT API（key 只放环境变量，不进 git） | 满足"输入中文"的演示，又不引入 secrets |
+| 中文→外语翻译 | 常用句优先（人工核对）；其他句子用本地开源模型翻译（opus-mt 中↔英、m2m100 中↔日）并显示回译供用户核对，不接外部 API、不需要 key。评估见 EVAL.md | 用户不会外语，主要输入必须是中文；本地模型不引入 secrets |
 
 ---
 

@@ -1,0 +1,30 @@
+Translation · Tatoeba short sentences (simplified Chinese, 4–20 chars), n = 300 per language
+chrF 0–100, higher is better; ± = 95% bootstrap CI over sentences
+
+[zh → en] engine opus-mt-zh-en · n = 300 · 0.12 s/sentence (translate + back-translate, CPU)
+  chrF vs human reference          63.5 ± 3.0
+  back-translation chrF vs source  33.6 ± 2.6
+  corr(back-translation, forward)  0.22  (does a bad back-translation flag a bad translation?)
+
+[zh → ja] engine m2m100_418M · n = 300 · 0.37 s/sentence (translate + back-translate, CPU)
+  chrF vs human reference          27.7 ± 2.3
+  back-translation chrF vs source  31.2 ± 2.9
+  corr(back-translation, forward)  0.23  (does a bad back-translation flag a bad translation?)
+
+worst examples:
+  [en] 撒油那啦！ → It's oiling!  | ref Sayonara!  | back 油着油了!  (chrF 5)
+  [en] 洗后弄平。 → Clean it up.  | ref After washing, de-wrinkle it.  | back 清理干净  (chrF 7)
+  [en] 来听歌吧！ → Come and hear the song!  | ref Let's listen to music!  | back 来听听这首歌!  (chrF 8)
+  [en] 他怒不可遏。 → He's furious.  | ref He couldn't control his anger.  | back 他发怒了  (chrF 8)
+  [en] 这样做吧。 → Do it.  | ref Let's do it this way.  | back 做到这一点。  (chrF 10)
+  [en] 汤姆只按命令行事。 → Tom only follows orders.  | ref Tom just does what he's told to do.  | back 汤姆只服从命令  (chrF 11)
+  [en] 我全吃光！ → I'll eat them all!  | ref I am eating up everything!  | back 我要吃光他们!  (chrF 12)
+  [en] 你咕咕哝哝的来着。 → You're grunting.  | ref You mumbled.  | back 你在叫声。  (chrF 13)
+  [ja] 为什么? → なぜ?  | ref どうして？  | back 為什麼?  (chrF 0)
+  [ja] 你当你是谁啊？ → あなたは、あなたは誰ですか?  | ref 何様のつもり？  | back 你是谁,你是谁?  (chrF 0)
+  [ja] 你闷了吗？ → 退屈ですか?  | ref つまんなくなってきた？  | back 你厌倦了吗?  (chrF 0)
+  [ja] 有什么我可以帮忙的吗？ → 助けてくれるものはありますか?  | ref 何かお手伝いしましょうか。  | back 有什么能帮我吗?  (chrF 2)
+  [ja] 3乘5等于15。 → 3倍5は15に等しい。  | ref ３に５を掛けると１５になる。  | back 3倍5等于15。  (chrF 2)
+  [ja] 你用完了把它放回去。 → あなたはそれを取り戻す必要がある。  | ref 済んだら戻してください。  | back 你需要把它拿回来。  (chrF 3)
+  [ja] 晚饭准备好了。 → 夕食は準備。  | ref 夕飯の支度が出来ました。  | back 晚餐准备好了。  (chrF 3)
+  [ja] 你把我当成什么人了？ → あなたは私を誰と見なしていますか?  | ref 僕を何だと思ってるんだよ。  | back 你把我看成是谁?  (chrF 4)

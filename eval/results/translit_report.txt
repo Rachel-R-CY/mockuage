@@ -1,0 +1,41 @@
+Transliteration · Wikidata names (cleaned) · train 6783 names, test disjoint
+
+[all test names (n=1783)]
+system                    syl count  pinyin exact     SER  hanzi exact
+手写规则 hand-written             0.754         0.082   0.607        0.045
+EM 学到的 learned                0.750         0.302   0.384        0.175
+混合 hybrid                     0.754         0.164   0.491        0.095
+
+[test names in CMUdict (n=818)]
+system                    syl count  pinyin exact     SER  hanzi exact
+手写规则 hand-written             0.778         0.111   0.568        0.065
+EM 学到的 learned                0.797         0.345   0.332        0.200
+混合 hybrid                     0.778         0.191   0.462        0.112
+min_count = 0, λ (per-syllable bonus) = 1; hybrid weight w = 0.5; units = 3355
+
+examples (test):
+  Aad          gold 阿德         hand 诶德       learned 埃德       hybrid 艾德
+  Amador       gold 阿玛多        hand 阿马多尔     learned 阿马多      hybrid 阿马多尔
+  Asereba      gold 阿塞雷巴       hand 阿赛瑞巴     learned 阿塞里巴     hybrid 阿赛瑞巴
+  Block        gold 布洛克        hand 布拉克      learned 布拉克      hybrid 布拉克
+  Carmelo      gold 卡尔梅洛       hand 卡尔梅楼     learned 卡梅罗      hybrid 卡尔梅洛
+  Cozier       gold 克罗泽        hand 寇西耶      learned 克奇尔      hybrid 考西尔
+  Dorthe       gold 多斯         hand 多尔德      learned 多特       hybrid 多尔德
+  Everest      gold 埃弗里斯特      hand 诶沃厄斯特    learned 埃维亚斯特    hybrid 艾沃阿斯特
+  Furio        gold 弗里奥        hand 夫优瑞优     learned 夫尤里奥     hybrid 夫优瑞奥
+  Grischa      gold 格里沙        hand 格瑞舍      learned 格里莎      hybrid 格瑞沙
+  Hisham       gold 希沙姆        hand 西舍姆      learned 西尚       hybrid 西沙姆
+  Jamila       gold 贾米拉        hand 哲米勒      learned 亚米拉      hybrid 加米拉
+  Karuna       gold 卡鲁纳        hand 克乌讷      learned 克乌娜      hybrid 克乌娜
+  Kulkarni     gold 库尔卡尼       hand 克尔卡尔尼    learned 卡尔卡尼     hybrid 卡尔卡尔尼
+  Lorenza      gold 洛伦扎        hand 洛仁泽      learned 罗伦扎      hybrid 洛仁萨
+  Marianna     gold 玛莉安娜       hand 马瑞亚讷     learned 马里阿娜     hybrid 马瑞阿娜
+  Mimmo        gold 米莫         hand 米牟       learned 米莫       hybrid 米莫
+  Nunnally     gold 农纳利        hand 娜讷里      learned 努娜里      hybrid 娜娜里
+  Pietersen    gold 皮特森        hand 皮特森      learned 皮特森      hybrid 皮特森
+  Remmert      gold 雷默特        hand 热莫特      learned 雷莫特      hybrid 热莫特
+  Russo        gold 鲁索         hand 如搜       learned 鲁索       hybrid 如索
+  Shea         gold 谢伊         hand 谁        learned 谢        hybrid 谁
+  Stella       gold 斯泰拉/斯特拉    hand 斯代勒      learned 斯特拉      hybrid 斯代拉
+  Tulsi        gold 图尔西        hand 图尔西      learned 图尔西      hybrid 图尔西
+  Viray        gold 维雷         hand 外雷       learned 维雷       hybrid 外雷

@@ -9,3 +9,4 @@ __pycache__/
 .env
 .claude/
 data/external/
+eval/_v1/

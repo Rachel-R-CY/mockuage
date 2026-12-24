@@ -16,6 +16,7 @@ from pydantic import BaseModel
 import english
 import japanese
 import scoring
+import translate
 from danger import DANGERS
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,12 +33,15 @@ def _warmup():
         english.analyze("hello")
         japanese.analyze("こんにちは")
         scoring.load_model()
+        if translate.available("en"):
+            translate.zh_to("你好", "en")  # 英语翻译模型很小，顺便预加载；日语模型 (1.9 GB) 第一次用到时再加载
     threading.Thread(target=run, daemon=True).start()
 
 
 class TransliterateReq(BaseModel):
     text: str
     lang: str = "en"
+    src: str | None = None  # "zh"：输入的是中文，先翻译；"target"：输入的就是外语原文；None：自动判断
 
 
 def lookup_phrase(text: str, lang: str) -> dict | None:
@@ -57,15 +61,20 @@ def has_cjk_only(text: str) -> bool:
 def transliterate(req: TransliterateReq):
     if req.lang not in ANALYZERS:
         raise HTTPException(400, "lang 只支持 en / ja")
-    text, translated_from = req.text.strip(), None
+    text, translated_from, translation = req.text.strip(), None, None
     if not text:
         raise HTTPException(400, "请输入文本")
-    # 输入中文 → 查内置常用句 (日语汉字句子除外：含假名的视为日语原文)
-    if has_cjk_only(text) and (req.lang == "en" or lookup_phrase(text, req.lang)):
+    src = req.src or ("zh" if has_cjk_only(text) and (req.lang == "en" or lookup_phrase(text, req.lang)) else "target")
+    if src == "zh":
+        # 中文输入：先查人工核对过的常用句，查不到再用本地翻译模型，并回译给用户核对意思
         p = lookup_phrase(text, req.lang)
-        if not p:
-            raise HTTPException(404, "MVP 只内置了常用句的中文→外语翻译，请从下拉列表选择，或直接输入外语原文")
-        translated_from, text = p["zh"], p[req.lang]
+        if p:
+            translation = {"source": p["zh"], "text": p[req.lang], "back": None, "engine": "phrasebook"}
+        elif translate.available(req.lang):
+            translation = {"source": text, **translate.zh_to(text, req.lang)}
+        else:
+            raise HTTPException(503, "翻译模型还没下载（见 README），请从常用句里选，或直接输入外语原文")
+        translated_from, text = translation["source"], translation["text"]
     words = ANALYZERS[req.lang](text)
     if not words:
         raise HTTPException(400, "没有识别到可转写的内容")
@@ -75,7 +84,7 @@ def transliterate(req: TransliterateReq):
             for d in s["danger"]:
                 if d not in used:
                     used.append(d)
-    return {"lang": req.lang, "text": text, "translated_from": translated_from, "words": words,
+    return {"lang": req.lang, "text": text, "translated_from": translated_from, "translation": translation, "words": words,
             "dangers": {d: DANGERS[d] for d in used}}
 
 

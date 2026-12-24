@@ -1,0 +1,22 @@
+Round-trip intelligibility: Mandarin TTS reads the sound-alike, the app scores it against the English target
+(mean overall score 0–100, higher = closer to English; ± = 95% bootstrap CI)
+
+[names] n = 199
+  hand       82.8  ±  1.4
+  hand_v1    83.1  ±  1.4
+  hybrid     81.7  ±  1.4
+  learned    78.6  ±  1.4
+  gold       77.6  ±  1.5
+  hand_v1 − hand:  +0.3  95% CI [-0.1, +0.6]  (better 9% / same 87% / worse 5%)
+  hybrid − hand:  -1.2  95% CI [-1.9, -0.4]  (better 23% / same 44% / worse 33%)
+  learned − hand:  -4.3  95% CI [-5.5, -3.0]  (better 26% / same 13% / worse 61%)
+  gold − hand:  -5.2  95% CI [-6.5, -3.8]  (better 28% / same 8% / worse 65%)
+
+[phrasebook] n = 36
+  hand       84.7  ±  3.0
+  hand_v1    84.2  ±  3.3
+  hybrid     83.6  ±  3.4
+  learned    80.5  ±  3.3
+  hand_v1 − hand:  -0.5  95% CI [-1.4, +0.0]  (better 0% / same 94% / worse 6%)
+  hybrid − hand:  -1.1  95% CI [-2.9, +0.3]  (better 6% / same 83% / worse 11%)
+  learned − hand:  -4.2  95% CI [-7.0, -1.4]  (better 22% / same 31% / worse 47%)

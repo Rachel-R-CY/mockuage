@@ -5,7 +5,7 @@
 
 MVP：**普通话母语 → English / 日本語**，实现了三个核心功能：
 
-1. **母语谐音转写**：`ありがとう → 阿里嘎多～`，`very good → 威瑞 古德`；也可以从常用句里选中文，自动给出外语原文
+1. **母语谐音转写**：`ありがとう → 阿里嘎多～`，`very good → 威瑞 古德`。**默认直接输入中文**（你想说的话），先用本地翻译模型译成外语，再给出谐音；同时显示回译，让不懂外语的用户也能确认意思没被译错。常用句用人工核对过的翻译
 2. **危险音标红**：普通话里没有的音（th、v、r、æ、が/か 清浊、っ、ら行…）标红，点开看口型提示，并可用 TTS 播放最小对立词对比（think / sink）
 3. **跟读打分**：录音（或上传音频）→ 逐音素打分 → 指出"哪个音念成了什么"，并给出调整建议
 
@@ -17,7 +17,7 @@ MVP：**普通话母语 → English / 日本語**，实现了三个核心功能�
 
 ## 运行 / Run
 
-需要：Python 3.10+、`ffmpeg`、约 1.3 GB 磁盘空间存放打分模型。
+需要：Python 3.10+、`ffmpeg`、约 3.9 GB 磁盘空间存放模型（打分 1.2 GB，翻译：英语 2×0.3 GB、日语 1.9 GB）。
 
 ```bash
 git clone https://github.com/Rachel-R-CY/mockuage.git && cd mockuage
@@ -29,6 +29,15 @@ python3 -m venv --system-site-packages .venv
 
 ```bash
 mkdir -p models/xlsr53-espeak && cd models/xlsr53-espeak && for f in config.json vocab.json preprocessor_config.json tokenizer_config.json special_tokens_map.json pytorch_model.bin; do curl -sSLO https://huggingface.co/facebook/wav2vec2-xlsr-53-espeak-cv-ft/resolve/main/$f; done
+```
+
+下载翻译模型（中文输入功能用；不下载也能用常用句和外语输入）：
+
+```bash
+get() { mkdir -p models/$2 && for f in $3; do curl -sSL -o models/$2/$f https://huggingface.co/$1/resolve/main/$f; done; }
+get Helsinki-NLP/opus-mt-zh-en opus-mt-zh-en "config.json generation_config.json pytorch_model.bin source.spm target.spm tokenizer_config.json vocab.json"
+get Helsinki-NLP/opus-mt-en-zh opus-mt-en-zh "config.json generation_config.json pytorch_model.bin source.spm target.spm tokenizer_config.json vocab.json"
+get facebook/m2m100_418M m2m100_418M "config.json generation_config.json pytorch_model.bin sentencepiece.bpe.model special_tokens_map.json tokenizer_config.json vocab.json"
 ```
 
 启动，然后打开 http://localhost:8000 ：
@@ -49,7 +58,8 @@ mkdir -p models/xlsr53-espeak && cd models/xlsr53-espeak && for f in config.json
 
 ```
 backend/
-  app.py          FastAPI: /api/transliterate, /api/score, /api/phrasebook
+  app.py          FastAPI: /api/transliterate（中文输入 → 翻译 → 谐音）, /api/score, /api/phrasebook
+  translate.py    本地翻译 + 回译：opus-mt（中↔英）、m2m100_418M（中↔日）
   english.py      g2p_en → ARPAbet → 音节重组 + cost-based DP → 拼音 → 汉字
   japanese.py     pykakasi → 假名 → mora 查表 → IPA + 汉字（词中 か/た 不送气 → 嘎/多）
   hanzi_table.py  拼音 → 音译用字（新华社译名用字风格）
@@ -57,7 +67,8 @@ backend/
   scoring.py      wav2vec2 phoneme CTC → Viterbi forced alignment → GOP
 frontend/         原生 HTML/JS 单页（Web Speech API 做 TTS，MediaRecorder 录音）
 data/phrasebook.json  中文 → 英/日常用句
-docs/DESIGN.md    技术方案
+eval/             评估脚本：speechocean762 打分（阶段 1）、人名音译学习 + 往返可懂度（阶段 2）、翻译（Tatoeba）
+docs/DESIGN.md    技术方案；docs/EVAL.md 全部评估结果
 ```
 
 ## 验证结果 / Sanity check
@@ -78,5 +89,5 @@ docs/DESIGN.md    技术方案
 
 - 打分模型在母语者数据上训练，对长短元音、日语 ɯ / 句尾弱化的 す 判断偏严，已用"可接受变体"缓解，但阈值还需要真人录音校准。
 - 日语汉字读音用 pykakasi，多音字可能读错；助词 は→わ 用规则处理，不覆盖所有情况。
-- 中文→外语翻译目前只支持内置常用句（不接外部 API，也就不需要 key）。
+- 中文→外语翻译用本地开源模型（不接外部 API，不需要 key）。英语质量不错；日语 (m2m100_418M) 偏弱，会译错词（如"花生"→"花"）、语气偏随便，界面上标为实验性。回译能帮用户发现明显错误，但不是可靠的自动质量判断（见 EVAL.md）。
 - 谐音字表是手写的，粤语等其他母语需要新增一套映射表。

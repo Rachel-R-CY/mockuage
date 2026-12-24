@@ -6,3 +6,9 @@ transformers
 numpy
 g2p_en
 pykakasi
+sentencepiece
+sacremoses
+# 只有评估脚本 (eval/) 用到
+pypinyin
+sacrebleu
+scipy
