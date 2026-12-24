@@ -121,8 +121,37 @@ def greedy_decode(logp: np.ndarray, id2tok: dict, blank: int) -> str:
 
 
 def gop_to_score(gop: float) -> int:
-    # gop ≤ 0；0 表示期望音素就是最可能的音素
+    """旧的经验映射（未校准时使用）。gop ≤ 0；0 表示期望音素就是最可能的音素。"""
     return int(round(100 * float(np.exp(gop / 2.5))))
+
+
+CALIBRATION_PATH = Path(__file__).resolve().parent / "calibration.json"
+
+
+@lru_cache(maxsize=1)
+def load_calibration() -> dict | None:
+    if CALIBRATION_PATH.exists():
+        return json.loads(CALIBRATION_PATH.read_text())
+    return None
+
+
+def calibrate(ipa: str, gop: float, danger: bool = False) -> tuple[int, bool]:
+    """GOP → (0–100 分, 是否提示)。
+
+    有 calibration.json 时：分数 = 100·P(念对 | GOP, 音素)，P < tau 才提示
+    （在 speechocean762 训练集上拟合，见 eval/calibrate.py）。
+    危险音用更高的阈值 tau_danger（偏重 recall：这些是重点要教的音）。
+    没有时退回旧的经验映射，低于 60 分提示。
+    """
+    cal = load_calibration()
+    if cal is None:
+        sc = gop_to_score(gop)
+        return sc, sc < 60
+    prm = cal["phones"].get(ipa) or cal["global"]
+    z = prm["a"] + prm["b"] * max(gop, cal["gop_floor"])
+    p = 1.0 / (1.0 + float(np.exp(-z)))
+    tau = cal.get("tau_danger", cal["tau"]) if danger else cal["tau"]
+    return int(round(100 * p)), p < tau
 
 
 def score(audio: bytes, words: list[dict]) -> dict:
@@ -197,20 +226,22 @@ def score(audio: bytes, words: list[dict]) -> dict:
                 continue
             gop = min(x[0] for x in r)
             heard = next((x[1] for x in r if x[1]), None)
-            sc = gop_to_score(gop)
+            sc, flag = calibrate(p["ipa"], gop, bool(p.get("danger")))
             frames = [f for x in r for f in x[2]]
             t0 = frames[0] * 0.02 if frames else None
-            pres.append({"ipa": p["ipa"], "score": sc, "gop": round(gop, 3), "heard": heard if sc < 70 else None, "t": t0})
+            pres.append({"ipa": p["ipa"], "score": sc, "flag": flag, "gop": round(gop, 3),
+                         "heard": heard if flag else None, "t": t0})
             all_scores.append(sc)
-        sres = []
+        sres, sflags = [], []
         for s in w["syllables"]:
             scs = [pres[i]["score"] for i in s["phones"] if pres[i]["score"] is not None]
             sres.append(int(round(np.mean(scs))) if scs else None)
-        out_words.append({"text": w["text"], "phones": pres, "syllable_scores": sres})
+            sflags.append(any(pres[i].get("flag") for i in s["phones"]))
+        out_words.append({"text": w["text"], "phones": pres, "syllable_scores": sres, "syllable_flags": sflags})
         # 反馈：每个词里最差的音素
         # 危险音优先，其次按分数从低到高
         bad = [(0 if w["phones"][pi]["danger"] else 1, pr["score"], pi, pr)
-               for pi, pr in enumerate(pres) if pr["score"] is not None and pr["score"] < 60]
+               for pi, pr in enumerate(pres) if pr["score"] is not None and pr.get("flag")]
         for prio, sc, pi, pr in sorted(bad)[:2]:
             syl = next((s for s in w["syllables"] if pi in s["phones"]), None)
             msg = confusion_tip(pr["ipa"], pr["heard"]) if pr["heard"] else \
@@ -227,5 +258,6 @@ def score(audio: bytes, words: list[dict]) -> dict:
         "feedback": feedback[:6],
         "recognized": greedy_decode(logp, id2tok, blank),
         "expected": " ".join(id2tok[t] for t in targets),
+        "calibrated": load_calibration() is not None,
         "duration": round(len(wav) / SR, 2),
     }

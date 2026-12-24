@@ -62,6 +62,8 @@ docs/DESIGN.md    技术方案
 
 ## 验证结果 / Sanity check
 
+正式评估（speechocean762，校准前后对比）见 [docs/EVAL.md](docs/EVAL.md)。下表是最早的、校准前的 TTS 对照：
+
 用 macOS 自带 TTS 生成"标准发音"（Samantha / Kyoko）和"中文腔"（Tingting 念谐音字）做对照：
 
 | 句子 | 标准发音 | 中文腔（念谐音字） | 抓到的问题 |

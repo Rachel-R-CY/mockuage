@@ -1,0 +1,24 @@
+C=0.01  CV log-loss=0.1495
+C=0.03  CV log-loss=0.1491
+C=0.1   CV log-loss=0.1487
+C=0.3   CV log-loss=0.1485
+C=1.0   CV log-loss=0.1486
+C=3.0   CV log-loss=0.1486
+
+===== test set: baseline vs calibrated =====
+chosen C=0.3, tau=0.62
+                              baseline  calibrated
+phone PCC(score, human)          0.376       0.484
+phone AUC (detect wrong)         0.843       0.864
+tau_danger=0.87 (F2 on train danger phones)
+  baseline (score<60)        flagged= 25.5%  P=0.132  R=0.806  F0.5=0.158  F1=0.227
+  calibrated (P<0.62)        flagged=  2.6%  P=0.470  R=0.293  F0.5=0.419  F1=0.361
+  calibrated + danger tau    flagged=  5.1%  P=0.318  R=0.391  F0.5=0.331  F1=0.351
+  (truly wrong: 4.2%)
+  danger phones only:
+    baseline (score<60)      flagged= 29.1%  P=0.130  R=0.820  F2=0.398
+    single tau 0.62          flagged=  2.4%  P=0.443  R=0.228  F2=0.253
+    danger tau 0.87          flagged= 11.8%  P=0.218  R=0.559  F2=0.426
+utterance PCC                    0.592       0.631
+
+wrote backend/calibration.json (42 phones)

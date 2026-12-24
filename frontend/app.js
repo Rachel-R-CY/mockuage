@@ -167,6 +167,8 @@ async function submitAudio(blob, name) {
 }
 
 const cls = (s) => (s == null ? "" : s >= 80 ? "g" : s >= 60 ? "m" : "b");
+// 音素/音节：红色只给被校准模型"提示"的音（flag），避免冤枉；其余按分数分绿/黄
+const pcls = (s, flag) => (s == null ? "" : flag ? "b" : s >= 85 ? "g" : "m");
 function renderScore(res) {
   $("#score").classList.remove("hidden");
   const ring = $("#ring");
@@ -184,13 +186,14 @@ function renderScore(res) {
     box.className = "sw";
     src.syllables.forEach((s, si) => {
       const sc = w.syllable_scores[si];
+      const c = pcls(sc, w.syllable_flags && w.syllable_flags[si]);
       box.insertAdjacentHTML("beforeend",
-        `<span class="sc ${cls(sc)} bg-${cls(sc)}" title="${sc ?? "-"} 分">${s.hanzi}</span>`);
+        `<span class="sc ${c} bg-${c}" title="${sc ?? "-"} 分">${s.hanzi}</span>`);
     });
     sw.append(box);
     w.phones.forEach((p) => {
       ph.insertAdjacentHTML("beforeend",
-        `<span class="ph ${cls(p.score)} bg-${cls(p.score)}" title="${p.heard ? "听起来像 " + p.heard : ""}">${p.ipa}${
+        `<span class="ph ${pcls(p.score, p.flag)} bg-${pcls(p.score, p.flag)}" title="${p.heard ? "听起来像 " + p.heard : ""}">${p.ipa}${
           p.heard ? "→" + p.heard : ""}<sub>${p.score ?? "-"}</sub></span>`);
     });
   });

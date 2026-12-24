@@ -25,7 +25,7 @@ sys.path.insert(0, str(ROOT / "backend"))
 import scoring  # noqa: E402
 from english import ARPA_IPA, VOWELS, to_ipa  # noqa: E402
 
-DATA = ROOT / "data" / "external" / "speechocean762" / "test.parquet"
+DATA_DIR = ROOT / "data" / "external" / "speechocean762"
 OUT = ROOT / "eval" / "results"
 
 # 普通话母语者的"危险音"（与 english.phone_dangers 对应）
@@ -60,11 +60,13 @@ def spearman(x, y) -> float:
 
 
 def auc(scores_pos, scores_neg) -> float:
-    """P(正例得分 > 负例得分)，用 Mann–Whitney U 计算。"""
+    """P(正例得分 > 负例得分) + 0.5·P(相等)，用 Mann–Whitney U 计算。
+    并列值取平均秩 —— GOP 有大量恰好为 0 的值，不处理并列会高估 AUC。"""
+    from scipy.stats import rankdata
     s = np.concatenate([scores_pos, scores_neg])
     if len(scores_pos) == 0 or len(scores_neg) == 0:
         return float("nan")
-    ranks = np.argsort(np.argsort(s)) + 1
+    ranks = rankdata(s)
     r_pos = ranks[: len(scores_pos)].sum()
     return float((r_pos - len(scores_pos) * (len(scores_pos) + 1) / 2) / (len(scores_pos) * len(scores_neg)))
 
@@ -72,12 +74,24 @@ def auc(scores_pos, scores_neg) -> float:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--split", default="test", choices=["test", "train"])
     ap.add_argument("--wrong-threshold", type=float, default=1.0,
                     help="人工分 < 该阈值视为'念错' (mispronunciation)，默认 1.0")
+    ap.add_argument("--report-only", action="store_true", help="不跑模型，直接从已保存的 CSV 出报告")
     args = ap.parse_args()
+    if args.report_only:
+        tag = "so762" if args.split == "test" else "so762_train"
+        rows = list(csv.DictReader(open(OUT / f"{tag}_phones.csv")))
+        for r in rows:
+            r["human"], r["gop"], r["score"] = float(r["human"]), float(r["gop"]), float(r["score"])
+        utt_rows = [{"human_accuracy": float(u["human_accuracy"]), "overall": float(u["overall"])}
+                    for u in csv.DictReader(open(OUT / f"{tag}_utts.csv"))]
+        report(rows, utt_rows, args.wrong_threshold)
+        return
 
     import pyarrow.parquet as pq
-    table = pq.read_table(DATA)
+    table = pq.read_table(DATA_DIR / f"{args.split}.parquet")
+    tag = "so762" if args.split == "test" else "so762_train"
     n = table.num_rows if not args.limit else min(args.limit, table.num_rows)
     OUT.mkdir(parents=True, exist_ok=True)
     scoring.load_model()
@@ -104,11 +118,11 @@ def main():
             el = time.time() - t0
             print(f"[{i + 1}/{n}] {el:.0f}s elapsed, ~{el / (i + 1) * (n - i - 1):.0f}s left", flush=True)
 
-    with open(OUT / "so762_phones.csv", "w", newline="") as f:
+    with open(OUT / f"{tag}_phones.csv", "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         wr.writeheader()
         wr.writerows(rows)
-    with open(OUT / "so762_utts.csv", "w", newline="") as f:
+    with open(OUT / f"{tag}_utts.csv", "w", newline="") as f:
         wr = csv.DictWriter(f, fieldnames=list(utt_rows[0].keys()))
         wr.writeheader()
         wr.writerows(utt_rows)
