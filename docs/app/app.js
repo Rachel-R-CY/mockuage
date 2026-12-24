@@ -108,7 +108,8 @@ function setLevel(level) {
   localStorage.setItem("mockuage-level", level);
   document.querySelectorAll("#level-seg button").forEach((x) => x.classList.toggle("on", x.dataset.level === level));
   $("#sentence").className = "sentence level-" + level;
-  $("#level-hint").textContent = LEVEL_HINT[level];
+  const jaHint = { hanzi: "日语音高起伏小，字优先用平稳的第一声", pinyin: "不看汉字，照拼音念；日语每个音节一样长、一样轻" };
+  $("#level-hint").textContent = (state.lang === "ja" && jaHint[level]) || LEVEL_HINT[level];
 }
 document.querySelectorAll("#level-seg button").forEach((b) => b.addEventListener("click", () => setLevel(b.dataset.level)));
 

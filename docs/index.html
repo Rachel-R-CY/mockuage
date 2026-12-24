@@ -70,40 +70,46 @@
   </section>
 
   <section>
-    <h2>三个核心功能 <small>MVP · 普通话 → English / 日本語</small></h2>
+    <h2>三个核心功能 <small>普通话 → English / 日本語</small></h2>
     <p class="sub">MVP 支持普通话母语者学英语和日语。</p>
     <div class="feat">
       <div class="card">
         <h3><span class="n">01</span>母语谐音转写 · Native-sound transliteration</h3>
-        <p>外语 → IPA 音素 → 按普通话音节结构重组 → 汉字谐音。例：<span class="eg">ありがとう → 阿里嘎多～</span>
-          <span class="eg">very good → 威瑞 古德</span>。<b>直接输入你想说的中文</b>：本地模型翻译成外语，再给出谐音，并显示回译让你确认意思没被译错。</p>
-        <img src="assets/en_transliterate.png?v=2" alt="英语谐音转写与危险音标注">
+        <p><b>直接输入你想说的中文</b>：翻译成外语，显示回译让你确认意思没被译错，再给出谐音。谐音的流程是外语 → IPA 音素 → 按普通话音节结构重组 → 拼音 → 汉字，例如
+          <span class="eg">thank you → 桑克佑 sāng kè yòu</span><span class="eg">ありがとう → 阿哩嘎多～</span>。
+          字的<b>声调按英语重音选</b>（重读用第四/一声），数字和缩写会先转成英文词，虚词按句中弱读（to → 特）。提示分三档：<b>汉字谐音 → 只看拼音 → 只看原文</b>，练熟了就往下撤。</p>
+        <img src="assets/en_transliterate.png?v=3" alt="中文输入 → 翻译 + 回译 → 谐音和拼音">
+        <img src="assets/en_pinyin.png?v=3" alt="只看拼音档" style="margin-top:8px">
       </div>
       <div class="card">
         <h3><span class="n">02</span>危险音标红 · Danger sounds</h3>
         <p>普通话里没有的音（th、v、r、æ，日语的清浊、ら行、促音、长音……）用红色波浪线标出。点开有口型提示，还能用 TTS 播放最小对立词（如 think / sink、かき / がき）做对比。</p>
-        <img src="assets/ja_transliterate.png?v=2" alt="日语谐音与危险音卡片">
+        <img src="assets/ja_transliterate.png?v=3" alt="日语谐音与危险音卡片">
       </div>
       <div class="card">
         <h3><span class="n">03</span>跟读打分 · Phoneme-level scoring</h3>
         <p>录音后逐音素打分，并指出每个音被听成了什么，再给出调整建议。下图是用中文语音念谐音字"威尔 伊兹 德 巴斯如姆"的结果：th→s、ð→t、æ→ɑ 都被找了出来。</p>
-        <img src="assets/en_score.png?v=2" alt="跟读打分结果">
+        <img src="assets/en_score.png?v=3" alt="跟读打分结果">
       </div>
     </div>
   </section>
 
   <section>
     <h2>技术流程 <small>Pipeline</small></h2>
-    <div class="pipe">外语文本 ─► G2P (g2p_en / pykakasi) ─► IPA 音素
-                         ├─► 音节重组 + cost-based DP ─► 拼音 ─► 汉字谐音      (功能 1)
-                         ├─► 音素库差集 + 规则 ─► 危险音 + 口型提示            (功能 2)
+    <div class="pipe">中文输入 ─► 常用句 / 翻译（Qwen2.5-7B 4-bit，退回 opus-mt）─► 外语句子 ─► 回译核对 (opus-mt)
+外语句子 ─► 文本规范化（数字、缩写）+ G2P (CMUdict / g2p_en / pykakasi) ─► IPA 音素 + 句中弱读
+                         ├─► 音节重组 + cost-based DP ─► 拼音 ─► 声调选字 ─► 汉字谐音 (功能 1)
+                         ├─► 音素库差集 + 规则 ─► 危险音 + 口型提示              (功能 2)
                          └─► 期望音素序列
-用户录音 ─► wav2vec2 phoneme CTC ─► CTC forced alignment ─► GOP ─► 逐音素反馈 (功能 4)</div>
+用户录音 ─► wav2vec2 phoneme CTC ─► CTC forced alignment ─► GOP ─► 校准 ─► 逐音素反馈 (功能 3)</div>
     <div class="stack" style="margin-top:14px">
       <div><b>G2P</b>英语 CMUdict + 神经网络 OOV；日语汉字→假名后 mora 查表</div>
       <div><b>谐音映射</b>规则 + 代价最小化 DP，每个字可追溯到音素，可解释、离线</div>
       <div><b>打分模型</b>wav2vec2-xlsr-53-espeak：多语种，直接输出 IPA</div>
       <div><b>对齐 + GOP</b>自写 CTC Viterbi 对齐；GOP = 期望音素与最强竞争音素的对数概率差</div>
+      <div><b>声调选字</b>同一个拼音有多个候选字（人名音译用字 + 常用字），按重音挑声调合适、字面意思不抢戏的字</div>
+      <div><b>翻译</b>本地 Qwen2.5-7B 4-bit (MLX)，输出异常时退回 opus-mt；回译用独立的 opus-mt-en-zh；日语 m2m100</div>
+      <div><b>在线版</b>转写引擎移植到 JS，规则表从 Python 导出；翻译用 transformers.js 在浏览器里跑 opus-mt；和 Python 版逐字段 100% 一致</div>
       <div><b>后端 / 前端</b>FastAPI；原生 HTML/JS，Web Speech API 做 TTS</div>
     </div>
   </section>
@@ -133,12 +139,38 @@
   </section>
 
   <section>
+    <h2>准确度改进 <small>Accuracy · 旅行常用句测试集</small></h2>
+    <p class="sub">自建 100 句旅行常用句测试集（问路、点餐、紧急等 10 个场景）。翻译的意思错误逐句人工标注，自动指标 chrF 只作参考。详见 <a href="https://github.com/Rachel-R-CY/mockuage/blob/main/docs/EVAL.md">EVAL.md</a>。</p>
+    <table>
+      <tr><th>翻译模型</th><th>意思错误 / 100</th><th>典型错误</th></tr>
+      <tr><td>opus-mt-zh-en（在线版）</td><td class="num">7</td><td>天气预报说明天会下雨 → "every day"</td></tr>
+      <tr><td>NLLB-600M</td><td class="num bad">19</td><td>青霉素过敏 → "allergic to frogs"</td></tr>
+      <tr><td>Qwen3-1.7B</td><td class="num bad">13</td><td>救命 → "Oh no!"</td></tr>
+      <tr><td>Qwen2.5-1.5B</td><td class="num bad">9</td><td>出口 → "export"</td></tr>
+      <tr><td><b>Qwen2.5-7B 4-bit（本地版）</b></td><td class="num good">3</td><td>约会 → "date"（所有模型都错）</td></tr>
+    </table>
+    <p class="sub" style="margin-top:10px">发现：2B 以下的通用小模型 chrF 和 opus-mt 差不多甚至更高，但意思错误更多，而且错在"救命""救护车"这种最不能错的地方。到 7B 才真正更好。</p>
+    <table style="margin-top:14px">
+      <tr><th>谐音改进</th><th>结果</th><th>默认</th></tr>
+      <tr><td>声调选字</td><td>音高峰落在英语重读音节上 57.7% → <b>77.8%</b>，音素分不变</td><td>开</td></tr>
+      <tr><td>数字、缩写规范化（8:30、2 p.m.）</td><td>往返分数 <b>+0.41</b>（95% CI 不含 0）</td><td>开</td></tr>
+      <tr><td>虚词弱读（to → 特）</td><td>测不出差别；读法本身是对的</td><td>开</td></tr>
+      <tr><td>连读（Can I → 可‿奈）</td><td>测不出差别，而且字更难认</td><td>关</td></tr>
+    </table>
+    <p class="sub" style="margin-top:10px">评估方法上的发现：用英语语音识别 (Whisper) 当"外国听者"，中文 TTS 念的谐音它几乎都听不懂（桑克佑 → "Seung-koo-yo"），没有区分度。所以弱读、连读这类句子级设计有没有用，最终要靠真人跟读实验来回答。</p>
+  </section>
+
+  <section>
     <h2>路线图 <small>Roadmap</small></h2>
     <ol class="road">
       <li><b>打分 Ground Truth</b> ✅：在 speechocean762 上评估并校准 GOP（见上方表格）</li>
       <li><b>数据驱动的谐音映射</b> ✅：用 EM 从 8,566 个人名音译里学"音素 → 拼音"。和官方译名更一致（SER 0.61 → 0.38），但往返可懂度反而下降（82.8 → 78.6）：官方译名按拼写来、会省略辅音，所以 App 保留手写规则。详见 <a href="https://github.com/Rachel-R-CY/mockuage/blob/main/docs/EVAL.md">EVAL.md</a></li>
-      <li><b>自适应淡出</b>：每个音素的掌握度用 Bayesian Knowledge Tracing 更新，自动从完整谐音降到只剩原文</li>
-      <li><b>用户测试</b>：小规模多日练习，记录学习曲线</li>
+      <li><b>声调选字 + 三档提示</b> ✅：按重音选声调，汉字 / 拼音 / 原文三档手动切换</li>
+      <li><b>在线版</b> ✅：英语版纯前端，放在 GitHub Pages 上，打开就能用</li>
+      <li><b>句子级谐音 + 更强的翻译</b> ✅：见上方"准确度改进"</li>
+      <li><b>真人跟读实验</b>：TTS 往返测不出的问题（弱读、连读、谐音整体可懂度）要靠真人录音回答</li>
+      <li><b>自适应淡出</b>：每个音素的掌握度用 Bayesian Knowledge Tracing 更新，三档提示自动切换</li>
+      <li><b>数据驱动调参</b>：用往返分数自动优化 DP 代价，替代手写规则</li>
     </ol>
   </section>
 
