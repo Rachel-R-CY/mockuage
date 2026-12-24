@@ -267,3 +267,59 @@
 - 重读音节被强调得比英语还明显（+6.3 vs +5.0 半音），对学习来说可以接受。
 - 有些常用字的字面意思仍然抢戏（tomorrow → 特**骂**柔，photo → 否**偷**，again → **俄**根）。下一步：扩充黑名单，或者给字做"意思中性度"打分。
 - 日语只按"音高较平"选第一声，没有建模日语的高低音调 (pitch accent)。
+
+---
+
+## 旅行常用句测试集：翻译 + 句子级谐音（2026-12-24）
+
+**测试集**：`data/eval/travel100.jsonl`，100 句 × 10 个场景（问路、交通、点餐、住宿、购物、紧急、寒暄、时间、景点、日常），含数字、时间、价格。参考译文由 Claude 撰写，待人工复核。评估脚本：`eval/travel_eval.py mt|translit`。
+
+### 翻译 / MT（opus-mt-zh-en）
+| | chrF（单参考） | 人工标注：意思错误 |
+|---|---|---|
+| 本地版 beam=4 | 67.9 | **7 / 100** |
+| 在线版 greedy | 65.0 | 8 / 100 |
+
+- 人工标注见 `data/eval/travel100_mt_labels.json`。chrF 低的句子大多是合理的意译（买单 → "Pay the bill"），chrF 不能代替人工判断。
+- 错误类型几乎都是**中文分词和歧义理解错了**：
+  - 天气预报说明天会下雨 → "every day"："说明天"被切成"说明 / 天天"
+  - 有大一号的吗 → "number one"
+  - 付车费 → "pay for the car"
+  - 约会 → "date"（这里应该是 appointment）
+  - 可以刷卡吗 → "Can I use **your** card?"
+  - 这是小模型的能力上限 (model capacity)。
+- **回译重排**（beam 8 取前 4 个候选，选回译和原句最像的；`eval/mt_rerank_experiment.py`）：修好 2 句、弄坏 2 句（"How's the nearest subway station?"、"I'll be up…"），**净收益 0，不采用**。
+- **回译当自动报警**：阈值取 chrF < 15，只能抓到 3/7 的错误，同时误报 16/92。所以回译还是显示给用户自己判断，不做自动报警。
+- *MT errors are capacity errors (segmentation / ambiguity); round-trip reranking nets zero. Next step: a stronger model, evaluated on this set.*
+
+### 句子级谐音 / Sentence-level transliteration（`backend/sentence.py`，在线版 `engine.js` 同步实现）
+
+**三项处理**：
+- **norm 数字规范化**：8:30 → eight thirty；2 p.m.、Wi-Fi、check-in 也能转写。以前数字会被直接丢掉。
+- **weak 虚词弱读**：to → 特（不再是 兔）；a/an/the/of/at/can 等在句中用弱读。
+- **link 连读**：Can I → 可 ‿奈。限制一个词不能同时借进和借出辅音。
+
+**指标**：Tingting 念谐音 → App 打分器（强制对齐 + GOP + 校准）打分。每个词分别对"字典读音"和"弱读"打分，取较高的，这样对弱读和不弱读的方案都公平。
+
+| 系统 | 分数 | 和上一行比 (95% CI) |
+|---|---|---|
+| old（数字丢掉） | 79.5 | |
+| + norm | 79.9 | **+0.41 [+0.13, +0.78]** |
+| + weak | 79.8 | −0.14 [−0.61, +0.29] |
+| + link | 79.9 | +0.15 [−0.34, +0.69] |
+| 英语 TTS 念原句（上限） | 98.3 | |
+
+**结论**：
+- norm 显著有效。
+- weak 和 link 在这个指标上**测不出差别**。
+- 默认值：
+  - **norm + weak 开**：weak 的读法本身是对的，显示也清楚。
+  - **link 默认关**：没有测到收益，而且让字和词错位、更难认（What time is it → 娃特 泰 密兹…）。设 `MOCKUAGE_LINK=1`，或在线版 `analyze(text, {link: true})` 可以打开。
+
+**评估方法上的发现**（重要）：
+- **Whisper small.en 当"外国听者"**：中文 TTS 念的谐音它基本听不懂（桑克佑 → "Seung-koo-yo"），所有系统的词错误率都接近 100%。
+- **自由音素识别的 PER**：识别器听到中文就输出普通话音素符号（kh、ʐ、ɑu），所有系统都约 0.9。
+- 两个指标都没有区分度，所以都没用。
+- 这说明"中文 TTS 念谐音"离真人念谐音差得很远。这些设计（弱读、连读）是否有用，**需要真人跟读实验**才能回答。
+
+**一致性**：`tools/parity_test.py`，Python 和 JS 在 5039 个词、121 个句子（连读开、关各测一次）上 100% 一致。

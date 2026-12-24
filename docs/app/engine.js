@@ -2,6 +2,7 @@
  * 逐行移植自 backend/english.py + backend/tones.py；规则表和字表全部来自 data/en.json
  * （由 tools/build_web.py 从 Python 导出），这里只实现算法。
  * 和 Python 版的一致性由 tools/parity_test.py 检查。
+ * 句子级处理（数字规范化、虚词弱读、连读）移植自 backend/sentence.py。
  * 不包括：学到的先验（App 默认也不用）、g2p_en 的神经网络生词读音（在线版查不到的词会提示）。
  */
 (function (root) {
@@ -227,27 +228,109 @@
     return null;
   }
 
-  function analyze(text) {
-    const words = text.match(/[A-Za-z]+(?:'[A-Za-z]+)?/g) || [];
+  // ---------- 句子级处理（sentence.py）：数字规范化、虚词弱读、连读 ----------
+  const TOKEN_RE = /[ap]\.m\.?|[A-Za-z]+(?:['\-][A-Za-z]+)*|\d+(?::\d\d)?|[,.!?;:()"]/gi;
+  const PUNCT = /^[,.!?;:()"]$/;
+  function numberWords(n) {
+    const S = R.SENTENCE;
+    if (n < 20) return [S.ONES[n]];
+    if (n < 100) return [S.TENS[Math.floor(n / 10)]].concat(n % 10 ? [S.ONES[n % 10]] : []);
+    if (n < 1000) return [S.ONES[Math.floor(n / 100)], "hundred"].concat(n % 100 ? numberWords(n % 100) : []);
+    if (n < 10000) return numberWords(Math.floor(n / 1000)).concat(["thousand"], n % 1000 ? numberWords(n % 1000) : []);
+    return String(n).split("").map((d) => S.ONES[+d]);
+  }
+  function spoken(tok) {
+    const t = tok.toLowerCase();
+    if (/^[ap]\.m\.?$/.test(t)) return [t.replace(/\.+$/, "") + "."];
+    const m = t.match(/^(\d+):(\d\d)$/);
+    if (m) {
+      const h = +m[1], mm = +m[2];
+      return numberWords(h).concat(mm === 0 ? [] : mm < 10 ? ["oh"].concat(numberWords(mm)) : numberWords(mm));
+    }
+    if (/^\d+$/.test(t)) return numberWords(+t);
+    if (t.includes("-") && !(t in R.SENTENCE.OVERRIDES)) return t.split("-");
+    return [t];
+  }
+  function tokenize(text) {
+    const out = [];
+    let brk = true;
+    for (const m of text.matchAll(TOKEN_RE)) {
+      const t = m[0];
+      if (PUNCT.test(t)) { brk = true; continue; }
+      out.push({ text: t, words: spoken(t), brk });
+      brk = false;
+    }
+    return out;
+  }
+  const base = (p) => p.replace(/\d/g, "");
+  function plan(text, link) {
+    const S = R.SENTENCE;
+    const NO_LINK = new Set(S.NO_LINK);
+    const toks = tokenize(text);
+    for (const t of toks) {
+      let arpa = [];
+      for (const w of t.words) {
+        const p = w in S.OVERRIDES ? S.OVERRIDES[w].split(" ") : lookup(w);
+        if (!p) { arpa = null; break; }
+        arpa = arpa.concat(p);
+      }
+      t.arpa = arpa;
+    }
+    toks.forEach((t, k) => {
+      if (t.arpa === null) return;
+      const nxt = k + 1 < toks.length ? toks[k + 1] : null;
+      const goesOn = nxt !== null && !nxt.brk && nxt.arpa && nxt.arpa.length > 0;
+      const w = t.text.toLowerCase();
+      t.weak = false;
+      if (w in S.WEAK && goesOn && t.words.length === 1) {
+        t.arpa = S.WEAK[w][VOWELS.has(base(nxt.arpa[0])) ? 1 : 0].split(" ");
+        t.weak = true;
+      }
+      t.translit = t.arpa.slice();
+      t.borrowed = false;
+      t.gave = false;
+    });
+    for (let k = 1; link && k < toks.length; k++) {
+      const a = toks[k - 1], b = toks[k];
+      if (b.brk || a.arpa === null || b.arpa === null || a.gave || a.borrowed) continue;
+      const last = a.translit.length ? base(a.translit[a.translit.length - 1]) : null;
+      if (a.translit.length >= 2 && !VOWELS.has(last) && !NO_LINK.has(last) && VOWELS.has(base(b.translit[0]))) {
+        b.translit = [a.translit[a.translit.length - 1]].concat(b.translit);
+        a.translit = a.translit.slice(0, -1);
+        a.gave = true;
+        b.borrowed = true;
+      }
+    }
+    return toks;
+  }
+
+  // opts.link：连读（默认关，和本地版一样）
+  function analyze(text, opts = {}) {
     const out = [], unknown = [];
-    for (const w of words) {
-      const arpa0 = lookup(w);
-      if (!arpa0) { unknown.push(w); continue; }
-      const arpa = arpa0.filter((p) => p.replace(/\d/g, "") in R.ARPA_IPA);
+    let prevPhone = null;
+    for (const t of plan(text, !!opts.link)) {
+      if (t.arpa === null) { unknown.push(t.text); continue; }
+      const arpa = t.arpa.filter((p) => base(p) in R.ARPA_IPA);
       if (!arpa.length) continue;
-      const phones = arpa.map((p) => [p.replace(/\d/g, ""), (p.match(/\d/) || ["1"])[0]]);
-      const sylls = transliterateArpa(arpa);
+      const phones = arpa.map((p) => [base(p), (p.match(/\d/) || ["1"])[0]]);
+      const tl = t.translit.filter((p) => base(p) in R.ARPA_IPA);
+      const tphones = tl.map(base);
+      const sylls = transliterateArpa(tl);
       const phoneList = phones.map(([b, st], k) => ({ ipa: toIpa(b, st), arpa: b, danger: phoneDangers(phones, k) }));
+      const off = t.borrowed ? 1 : 0;
       const syllList = sylls.map((s) => {
-        const dangers = [];
-        for (let k = s.start; k < s.end; k++) for (const d of phoneList[k].danger) if (!dangers.includes(d)) dangers.push(d);
-        if (s.light && !["N", "NG", "M", "L", "R"].includes(phones[s.start][0])) dangers.push("cluster");
-        const phonesIdx = [];
-        for (let k = s.start; k < s.end; k++) phonesIdx.push(k);
+        const dangers = [], own = [];
+        for (let j = s.start; j < s.end; j++) {
+          const src = j < off ? prevPhone : phoneList[j - off];
+          if (j >= off) own.push(j - off);
+          for (const d of src ? src.danger : []) if (!dangers.includes(d)) dangers.push(d);
+        }
+        if (s.light && !["N", "NG", "M", "L", "R"].includes(tphones[s.start])) dangers.push("cluster");
         return { hanzi: s.hanzi, pinyin: s.pinyin, pinyin_mark: s.pinyin_mark, tone: s.tone, light: s.light,
-          phones: phonesIdx, danger: dangers };
+          linked: s.start < off, phones: own, danger: dangers };
       });
-      out.push({ text: w, phones: phoneList, syllables: syllList });
+      out.push({ text: t.text, phones: phoneList, syllables: syllList, weak: t.weak });
+      prevPhone = phoneList[phoneList.length - 1];
     }
     return { words: out, unknown };
   }

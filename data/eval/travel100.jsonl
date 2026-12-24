@@ -1,0 +1,100 @@
+{"scene":"问路","zh":"请问洗手间在哪里？","en":"Excuse me, where is the restroom?"}
+{"scene":"问路","zh":"最近的地铁站怎么走？","en":"How do I get to the nearest subway station?"}
+{"scene":"问路","zh":"这里离机场远吗？","en":"Is it far from here to the airport?"}
+{"scene":"问路","zh":"你能在地图上指给我看吗？","en":"Can you show me on the map?"}
+{"scene":"问路","zh":"我迷路了。","en":"I am lost."}
+{"scene":"问路","zh":"走路要多久？","en":"How long does it take to walk?"}
+{"scene":"问路","zh":"博物馆在左边还是右边？","en":"Is the museum on the left or the right?"}
+{"scene":"问路","zh":"这条路通往火车站吗？","en":"Does this road go to the train station?"}
+{"scene":"问路","zh":"附近有超市吗？","en":"Is there a supermarket nearby?"}
+{"scene":"问路","zh":"请一直往前走。","en":"Please go straight ahead."}
+{"scene":"交通","zh":"一张去市中心的票多少钱？","en":"How much is a ticket to downtown?"}
+{"scene":"交通","zh":"下一班车几点开？","en":"What time does the next bus leave?"}
+{"scene":"交通","zh":"请带我去这个地址。","en":"Please take me to this address."}
+{"scene":"交通","zh":"我要在哪一站下车？","en":"Which stop should I get off at?"}
+{"scene":"交通","zh":"这趟车去机场吗？","en":"Does this bus go to the airport?"}
+{"scene":"交通","zh":"我的航班是早上八点半。","en":"My flight is at 8:30 in the morning."}
+{"scene":"交通","zh":"我可以用信用卡付车费吗？","en":"Can I pay the fare by credit card?"}
+{"scene":"交通","zh":"请在这里停车。","en":"Please stop here."}
+{"scene":"交通","zh":"火车晚点了吗？","en":"Is the train delayed?"}
+{"scene":"交通","zh":"我需要买两张票。","en":"I need to buy 2 tickets."}
+{"scene":"点餐","zh":"我想要一杯咖啡。","en":"I would like a cup of coffee."}
+{"scene":"点餐","zh":"可以给我看一下菜单吗？","en":"Can I see the menu, please?"}
+{"scene":"点餐","zh":"我对花生过敏。","en":"I am allergic to peanuts."}
+{"scene":"点餐","zh":"请不要放花生。","en":"Please do not add peanuts."}
+{"scene":"点餐","zh":"这道菜辣吗？","en":"Is this dish spicy?"}
+{"scene":"点餐","zh":"我吃素。","en":"I am a vegetarian."}
+{"scene":"点餐","zh":"请给我一杯水。","en":"A glass of water, please."}
+{"scene":"点餐","zh":"买单。","en":"Check, please."}
+{"scene":"点餐","zh":"我们一共四个人。","en":"There are 4 of us."}
+{"scene":"点餐","zh":"有什么推荐的吗？","en":"What do you recommend?"}
+{"scene":"住宿","zh":"我预订了一个房间。","en":"I have a reservation."}
+{"scene":"住宿","zh":"几点退房？","en":"What time is checkout?"}
+{"scene":"住宿","zh":"无线网络密码是多少？","en":"What is the Wi-Fi password?"}
+{"scene":"住宿","zh":"空调坏了。","en":"The air conditioner is broken."}
+{"scene":"住宿","zh":"可以帮我保管行李吗？","en":"Can you keep my luggage for me?"}
+{"scene":"住宿","zh":"早餐几点开始？","en":"What time does breakfast start?"}
+{"scene":"住宿","zh":"我想多住一晚。","en":"I would like to stay one more night."}
+{"scene":"住宿","zh":"房间里没有毛巾。","en":"There are no towels in the room."}
+{"scene":"住宿","zh":"明天早上七点叫我起床。","en":"Please wake me up at 7 tomorrow morning."}
+{"scene":"住宿","zh":"我的房间号是三零五。","en":"My room number is 305."}
+{"scene":"购物","zh":"这个多少钱？","en":"How much is this?"}
+{"scene":"购物","zh":"可以便宜一点吗？","en":"Can you give me a discount?"}
+{"scene":"购物","zh":"我只是看看。","en":"I am just looking."}
+{"scene":"购物","zh":"有大一号的吗？","en":"Do you have a bigger size?"}
+{"scene":"购物","zh":"我可以试穿吗？","en":"Can I try it on?"}
+{"scene":"购物","zh":"可以刷卡吗？","en":"Do you take credit cards?"}
+{"scene":"购物","zh":"我要这个。","en":"I will take this one."}
+{"scene":"购物","zh":"可以给我一个袋子吗？","en":"Can I have a bag?"}
+{"scene":"购物","zh":"一共二十五美元。","en":"That is 25 dollars in total."}
+{"scene":"购物","zh":"可以退货吗？","en":"Can I return it?"}
+{"scene":"紧急","zh":"救命！","en":"Help!"}
+{"scene":"紧急","zh":"请叫救护车。","en":"Please call an ambulance."}
+{"scene":"紧急","zh":"我的钱包被偷了。","en":"My wallet was stolen."}
+{"scene":"紧急","zh":"最近的医院在哪里？","en":"Where is the nearest hospital?"}
+{"scene":"紧急","zh":"我需要看医生。","en":"I need to see a doctor."}
+{"scene":"紧急","zh":"我头疼。","en":"I have a headache."}
+{"scene":"紧急","zh":"我的护照丢了。","en":"I lost my passport."}
+{"scene":"紧急","zh":"请报警。","en":"Please call the police."}
+{"scene":"紧急","zh":"我对青霉素过敏。","en":"I am allergic to penicillin."}
+{"scene":"紧急","zh":"附近有药店吗？","en":"Is there a pharmacy nearby?"}
+{"scene":"寒暄","zh":"谢谢你的帮助。","en":"Thank you for your help."}
+{"scene":"寒暄","zh":"很高兴认识你。","en":"Nice to meet you."}
+{"scene":"寒暄","zh":"我来自中国。","en":"I am from China."}
+{"scene":"寒暄","zh":"我的英语不太好。","en":"My English is not very good."}
+{"scene":"寒暄","zh":"请说慢一点。","en":"Please speak more slowly."}
+{"scene":"寒暄","zh":"你能再说一遍吗？","en":"Could you say that again?"}
+{"scene":"寒暄","zh":"没关系。","en":"It is okay."}
+{"scene":"寒暄","zh":"祝你有美好的一天。","en":"Have a nice day."}
+{"scene":"寒暄","zh":"对不起，我听不懂。","en":"Sorry, I do not understand."}
+{"scene":"寒暄","zh":"你会说中文吗？","en":"Do you speak Chinese?"}
+{"scene":"时间","zh":"现在几点了？","en":"What time is it now?"}
+{"scene":"时间","zh":"商店几点关门？","en":"What time does the store close?"}
+{"scene":"时间","zh":"我们明天见。","en":"See you tomorrow."}
+{"scene":"时间","zh":"我下午三点有个约会。","en":"I have an appointment at 3 in the afternoon."}
+{"scene":"时间","zh":"我会在这里待五天。","en":"I will stay here for 5 days."}
+{"scene":"时间","zh":"博物馆周一开门吗？","en":"Is the museum open on Monday?"}
+{"scene":"时间","zh":"请等一下。","en":"Please wait a moment."}
+{"scene":"时间","zh":"我们迟到了。","en":"We are late."}
+{"scene":"时间","zh":"演出几点开始？","en":"When does the show start?"}
+{"scene":"时间","zh":"十分钟后见。","en":"See you in 10 minutes."}
+{"scene":"景点","zh":"可以帮我们拍张照吗？","en":"Could you take a picture of us?"}
+{"scene":"景点","zh":"这里可以拍照吗？","en":"Can I take photos here?"}
+{"scene":"景点","zh":"门票多少钱？","en":"How much is the entrance fee?"}
+{"scene":"景点","zh":"有中文导游吗？","en":"Is there a Chinese guide?"}
+{"scene":"景点","zh":"学生有优惠吗？","en":"Is there a student discount?"}
+{"scene":"景点","zh":"这个景点值得去吗？","en":"Is this place worth visiting?"}
+{"scene":"景点","zh":"从哪里可以看到日落？","en":"Where can I see the sunset?"}
+{"scene":"景点","zh":"出口在哪里？","en":"Where is the exit?"}
+{"scene":"景点","zh":"我想买两张成人票。","en":"I would like 2 adult tickets."}
+{"scene":"景点","zh":"这个可以带进去吗？","en":"Can I bring this inside?"}
+{"scene":"日常","zh":"可以借用一下你的充电器吗？","en":"Can I borrow your charger?"}
+{"scene":"日常","zh":"我的手机没电了。","en":"My phone is dead."}
+{"scene":"日常","zh":"哪里可以换钱？","en":"Where can I exchange money?"}
+{"scene":"日常","zh":"这里有免费的无线网络吗？","en":"Is there free Wi-Fi here?"}
+{"scene":"日常","zh":"我在找这个地方。","en":"I am looking for this place."}
+{"scene":"日常","zh":"天气预报说明天会下雨。","en":"The forecast says it will rain tomorrow."}
+{"scene":"日常","zh":"我把钥匙忘在房间里了。","en":"I left my key in the room."}
+{"scene":"日常","zh":"可以帮我一个忙吗？","en":"Can you do me a favor?"}
+{"scene":"日常","zh":"我下午两点要退房。","en":"I need to check out at 2 p.m."}
+{"scene":"日常","zh":"这个用英语怎么说？","en":"How do you say this in English?"}

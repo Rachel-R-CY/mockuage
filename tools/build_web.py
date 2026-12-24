@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "backend"))
 import english as E  # noqa: E402
+import sentence  # noqa: E402
 import tones  # noqa: E402
 from danger import DANGERS  # noqa: E402
 
@@ -42,6 +43,8 @@ def export_rules() -> dict:
         "TONES": {"PREF": tones.PREF, "TONE_STEP": tones.TONE_STEP, "RARE_TRANSLIT": tones.RARE_TRANSLIT,
                   "NOT_TRANSLIT": tones.NOT_TRANSLIT, "NOT_DEFAULT": tones.NOT_DEFAULT,
                   "ENABLED": tones.ENABLED, "CANDIDATES": tones.candidates()},
+        "SENTENCE": {"WEAK": {k: list(v) for k, v in sentence.WEAK.items()}, "OVERRIDES": sentence.OVERRIDES,
+                     "ONES": sentence.ONES, "TENS": sentence.TENS, "NO_LINK": sorted(sentence.NO_LINK)},
         "DANGERS": {k: v for k, v in DANGERS.items() if v.get("lang") == "en"},
         "PHRASEBOOK": [{"zh": p["zh"], "en": p["en"], "scene": p.get("scene", "")}
                        for p in json.loads((ROOT / "data" / "phrasebook.json").read_text(encoding="utf-8"))

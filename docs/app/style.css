@@ -47,6 +47,11 @@ textarea { width: 100%; font: inherit; font-size: 18px; padding: 12px; border: 1
   text-decoration-thickness: 1.5px; }
 .syl.danger:hover, .syl.active { background: var(--accent-soft); }
 .word .orig { font-size: 17px; margin-top: 4px; font-weight: 600; }
+/* 句子级：连读、弱读 */
+.syl.linked { position: relative; }
+.syl.linked::before { content: "‿"; position: absolute; left: -10px; top: 8px; color: var(--accent); font-size: 22px; font-weight: 700; }
+.word.weak .sylls .hz { font-size: 24px; color: #6b7280; font-weight: 600; }
+.word.weak .orig { color: var(--muted); font-weight: 500; }
 /* 提示程度 */
 .level-row { margin: 2px 0 4px; }
 .sentence.level-pinyin .syl .hz { display: none; }
@@ -91,3 +96,4 @@ textarea { width: 100%; font: inherit; font-size: 18px; padding: 12px; border: 1
 .debug { margin-top: 12px; font-size: 13px; color: var(--muted); }
 .debug code { font-family: "Charis SIL", serif; }
 footer { text-align: center; color: var(--muted); font-size: 12px; padding: 0 20px 30px; }
+.link-mark { color: var(--accent); }

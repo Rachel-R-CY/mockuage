@@ -13,6 +13,7 @@ import threading
 from functools import lru_cache
 from pathlib import Path
 
+import sentence
 import tones
 from hanzi_table import HANZI
 
@@ -44,6 +45,8 @@ FRONT_END = {"IY", "IH", "EY", "AY", "OY"}  # 以 i 结尾的元音
 BACK_END = {"UW", "UH", "OW", "AW"}  # 以 u 结尾的元音
 # App 默认不用学到的先验：往返可懂度评估里，学官方译名会让谐音念出来更不像英语
 # （手写 82.8 > 混合 81.7 > 纯学习 78.6 > 官方译名 77.6，见 docs/EVAL.md 阶段 2）。
+SENTENCE_LEVEL = os.environ.get("MOCKUAGE_SENTENCE", "1") != "0"  # 句子级处理（虚词弱读）；数字规范化始终开
+LINK = os.environ.get("MOCKUAGE_LINK") == "1"  # 连读，默认关（见 sentence.py）
 USE_LEARNED_PRIOR = os.environ.get("MOCKUAGE_LEARNED_PRIOR") == "1"
 RERANK_ONLY = True
 # 人名音译惯例把英语 r 译成 l（里、拉、罗），而 ɹ→l 正是打分要标红的危险替换。
@@ -315,31 +318,49 @@ def to_ipa(base: str, stress: str, is_last: bool) -> str:
     return ARPA_IPA[base]
 
 
-def analyze(text: str, tone_aware: bool | None = None) -> list[dict]:
-    words = re.findall(r"[A-Za-z]+(?:'[A-Za-z]+)?", text)
+def analyze(text: str, tone_aware: bool | None = None, features=None, pron=None) -> list[dict]:
+    """整句 → 每个词的音标、危险音、谐音音节。
+
+    features：句子级处理开关（见 sentence.py：norm 数字规范化 / weak 虚词弱读 / link 连读），默认 norm + weak；
+    pron(word)：读音函数，默认 g2p_en（一致性测试里换成只查 CMUdict，和在线版一样）。
+    """
+    if features is None:
+        features = (sentence.DEFAULT + (("link",) if LINK else ())) if SENTENCE_LEVEL else ("norm",)
+    if pron is None:
+        g2p = _g2p()
+        pron = lambda w: [p for p in g2p(w) if re.sub(r"\d", "", p) in ARPA_IPA]  # noqa: E731
+    toks = sentence.plan(text, pron, VOWELS, features)
     out = []
-    g2p = _g2p()
-    for w in words:
-        arpa = [p for p in g2p(w) if re.sub(r"\d", "", p) in ARPA_IPA]
+    prev_phone = None
+    for t in toks:
+        arpa = [p for p in (t["arpa"] or []) if re.sub(r"\d", "", p) in ARPA_IPA]
         if not arpa:
             continue
         phones = [(re.sub(r"\d", "", p), (re.findall(r"\d", p) or ["1"])[0]) for p in arpa]
-        sylls = transliterate_arpa(arpa, tone_aware=tone_aware)
+        tl = [p for p in t["translit"] if re.sub(r"\d", "", p) in ARPA_IPA]
+        tphones = [re.sub(r"\d", "", p) for p in tl]
+        sylls = transliterate_arpa(tl, tone_aware=tone_aware)
         phone_list = []
         for k, (b, st) in enumerate(phones):
             phone_list.append({"ipa": to_ipa(b, st, k == len(phones) - 1), "arpa": b,
                                "danger": phone_dangers(phones, k)})
+        off = 1 if t["borrowed"] else 0  # 借来的辅音在 translit 的第 0 位，不属于这个词自己的音素
         syll_list = []
         for s in sylls:
-            dangers = []
-            for k in range(s["start"], s["end"]):
-                for d in phone_list[k]["danger"]:
+            dangers, own = [], []
+            for j in range(s["start"], s["end"]):
+                src = prev_phone if j < off else phone_list[j - off]
+                if j >= off:
+                    own.append(j - off)
+                for d in (src["danger"] if src else []):
                     if d not in dangers:
                         dangers.append(d)
-            if s["light"] and phones[s["start"]][0] not in ("N", "NG", "M", "L", "R"):
+            if s["light"] and tphones[s["start"]] not in ("N", "NG", "M", "L", "R"):
                 dangers.append("cluster")
             syll_list.append({"hanzi": s["hanzi"], "pinyin": s["pinyin"], "pinyin_mark": s["pinyin_mark"],
-                              "tone": s["tone"], "light": s["light"],
-                              "phones": list(range(s["start"], s["end"])), "danger": dangers})
-        out.append({"text": w, "phones": phone_list, "syllables": syll_list})
+                              "tone": s["tone"], "light": s["light"], "linked": s["start"] < off,
+                              "phones": own, "danger": dangers})
+        out.append({"text": t["text"], "phones": phone_list, "syllables": syll_list,
+                    "weak": t["weak"]})
+        prev_phone = phone_list[-1]
     return out

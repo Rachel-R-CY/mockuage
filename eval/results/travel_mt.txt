@@ -1,0 +1,31 @@
+Travel-100 · zh→en MT (opus-mt-zh-en)
+corpus chrF  beam4 67.9 · greedy 65.0
+sentence chrF mean  beam4 69.3 ± 4.9 · greedy 66.3 ± 5.0
+back-translation chrF (zh) mean 43.2; Spearman with forward chrF 0.25
+
+lowest forward chrF (beam) — for manual error categorisation:
+    6.9  我预订了一个房间。  →  I booked a room.   [ref: I have a reservation.]   back: 我订了一个房间 (56)
+    8.1  买单。  →  Pay the bill.   [ref: Check, please.]   back: 支付账单。 (34)
+   18.1  可以刷卡吗？  →  Can I use your card?   [ref: Do you take credit cards?]   back: 我能用你的卡吗? (8)
+   18.5  我下午三点有个约会。  →  I have a date at 3:00 p.m.   [ref: I have an appointment at 3 in the afternoon.]   back: 我下午三点有个约会 (88)
+   19.0  我要这个。  →  I want this.   [ref: I will take this one.]   back: 我要这个 (73)
+   20.3  请说慢一点。  →  Slow down, please.   [ref: Please speak more slowly.]   back: 请慢点 (19)
+   23.1  请问洗手间在哪里？  →  Where's the bathroom, please?   [ref: Excuse me, where is the restroom?]   back: 洗手间在哪里,请? (52)
+   24.1  请一直往前走。  →  Please keep going.   [ref: Please go straight ahead.]   back: 请继续前进。 (7)
+   24.6  可以便宜一点吗？  →  Can you make it cheaper?   [ref: Can you give me a discount?]   back: 你能便宜一点吗? (39)
+   26.8  一共二十五美元。  →  Twenty-five dollars.   [ref: That is 25 dollars in total.]   back: 25美元。 25美元。 (13)
+   30.2  明天早上七点叫我起床。  →  Get me up tomorrow at 7:00 a.m.   [ref: Please wake me up at 7 tomorrow morning.]   back: 明天早上7点带我起床 (29)
+   36.0  火车晚点了吗？  →  The train's late?   [ref: Is the train delayed?]   back: 火车迟到了? (10)
+   39.7  这个景点值得去吗？  →  Is this site worth going to?   [ref: Is this place worth visiting?]   back: 这个网站值得去吗? (27)
+   40.9  这里有免费的无线网络吗？  →  Is there a free wireless network here?   [ref: Is there free Wi-Fi here?]   back: 这里有免费无线网络吗? (49)
+   45.7  天气预报说明天会下雨。  →  Weather forecasts indicate that it will rain every day.   [ref: The forecast says it will rain tomorrow.]   back: 天气预报显示,天天会下雨。 (41)
+   46.2  有大一号的吗？  →  Do you have a number one?   [ref: Do you have a bigger size?]   back: 你有第一个吗? (7)
+   47.5  这里可以拍照吗？  →  Can I take a picture here?   [ref: Can I take photos here?]   back: 我可以在这里拍照吗? (26)
+   48.2  我要在哪一站下车？  →  Which stop do I have to get off?   [ref: Which stop should I get off at?]   back: 我该下车哪站? (12)
+   48.5  可以帮我保管行李吗？  →  Can you help me with my luggage?   [ref: Can you keep my luggage for me?]   back: 你能帮我拿行李吗? (16)
+   48.9  门票多少钱？  →  How much is the ticket?   [ref: How much is the entrance fee?]   back: 票多少钱? (44)
+   49.4  我可以用信用卡付车费吗？  →  Can I use my credit card to pay for the car?   [ref: Can I pay the fare by credit card?]   back: 我能用我的信用卡付车费吗? (47)
+   51.8  我想买两张成人票。  →  I want to buy two adult tickets.   [ref: I would like 2 adult tickets.]   back: 我想买两张成人票 (86)
+   51.9  有中文导游吗？  →  Do you have a Chinese tour guide?   [ref: Is there a Chinese guide?]   back: 你有中国导游吗? (23)
+   54.5  几点退房？  →  What time's the check-out?   [ref: What time is checkout?]   back: 几点退房? (54)
+   54.6  请等一下。  →  Please wait.   [ref: Please wait a moment.]   back: 请等待。 (22)

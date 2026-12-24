@@ -136,12 +136,13 @@ function renderResult(d) {
   sent.innerHTML = "";
   d.words.forEach((w) => {
     const el = document.createElement("div");
-    el.className = "word";
+    el.className = "word" + (w.weak ? " weak" : "");
+    if (w.weak) el.title = "虚词在句子里要弱读：轻、短、带过去（to 念 tə，不是 tuː）";
     const sy = document.createElement("div");
     sy.className = "sylls";
     w.syllables.forEach((s) => {
       const c = document.createElement("div");
-      c.className = "syl" + (s.light ? " light" : "") + (s.danger.length ? " danger" : "");
+      c.className = "syl" + (s.light ? " light" : "") + (s.danger.length ? " danger" : "") + (s.linked ? " linked" : "");
       c.innerHTML = `<span class="hz">${s.hanzi}</span><span class="py">${s.pinyin_mark || s.pinyin || ""}</span>`;
       if (s.danger.length) {
         c.title = s.danger.map((x) => d.dangers[x].title).join("\n");

@@ -1,0 +1,22 @@
+{
+  "_note": "人工标注 opus-mt-zh-en (beam=4) 在 travel100 上的输出。error = 意思错了（会让对方误解）；grammar = 语法不对但意思能懂；其余默认 = 意思正确（包括和参考译文措辞不同的合理意译）。标注人：Claude（待用户复核）。rerank = n-best 回译重排后的输出标注。",
+  "beam": {
+    "可以刷卡吗？": ["error", "Can I use your card? — 'your card' 变成了借对方的卡"],
+    "有大一号的吗？": ["error", "Do you have a number one? — '大一号'被当成'一号'"],
+    "天气预报说明天会下雨。": ["error", "…rain every day — '说明天'被切成'说明 / 天天'"],
+    "我可以用信用卡付车费吗？": ["error", "…pay for the car — '车费'译成'买车'"],
+    "可以帮我保管行李吗？": ["error", "Can you help me with my luggage? — 保管 (存放) 变成 帮忙拿"],
+    "我下午三点有个约会。": ["error", "I have a date — '约会'在这里是 appointment，译成了 date (约会对象)"],
+    "请一直往前走。": ["error", "Please keep going. — 丢了'直走'的方向信息"],
+    "请不要放花生。": ["grammar", "Please don't put peanuts."]
+  },
+  "rerank_changes": {
+    "可以刷卡吗？": ["fixed", "Can I swipe the card?"],
+    "可以帮我保管行李吗？": ["fixed", "Can you take care of my luggage for me?"],
+    "最近的地铁站怎么走？": ["broke", "How's the nearest subway station?"],
+    "明天早上七点叫我起床。": ["broke", "I'll be up tomorrow at 7:00 a.m. (意思变成'我会起床')"],
+    "有大一号的吗？": ["still_error", "You got a big one?"],
+    "天气预报说明天会下雨。": ["still_error", "…rain every day"],
+    "我可以用信用卡付车费吗？": ["still_error", "Can I pay for the car with a credit card?"]
+  }
+}

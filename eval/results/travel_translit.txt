@@ -1,0 +1,72 @@
+Travel-100 · sound-alike readability (Tingting reads the hanzi → app scorer, forced alignment + GOP)
+score = per word, the better of (vs dictionary pronunciation, vs in-sentence weak form); higher = closer to English.
+Tried first: Whisper small.en as listener (WER ≈ 100% for every system: 'Thank you' read as 桑克佑 → 'Seung-koo-yo');
+free phone recognition PER (≈ 0.9 for every system: recognizer outputs Mandarin phone symbols). Neither discriminates.
+  old      score 79.5 ± 1.2   (vs dictionary only 79.1)
+  word     score 79.9 ± 1.2   (vs dictionary only 79.6)
+  weak     score 79.8 ± 1.2   (vs dictionary only 79.0)
+  full     score 79.9 ± 1.1   (vs dictionary only 79.1)
+  english  score 98.3 ± 0.1   (vs dictionary only 98.1)
+  Δ word − old: +0.41  95% CI [+0.13, +0.78]  better 10 / worse 3 / same 87
+  Δ weak − word: -0.14  95% CI [-0.61, +0.29]  better 24 / worse 26 / same 50
+  Δ full − weak: +0.15  95% CI [-0.34, +0.69]  better 26 / worse 30 / same 44
+  Δ full − word: +0.01  95% CI [-0.50, +0.55]  better 38 / worse 40 / same 22
+
+per scene (word → full):
+  问路  78.5 → 78.5
+  交通  77.8 → 78.9
+  点餐  82.1 → 81.6
+  住宿  83.1 → 83.4
+  购物  80.1 → 79.5
+  紧急  78.8 → 78.9
+  寒暄  80.5 → 80.7
+  时间  80.7 → 80.4
+  景点  77.0 → 78.6
+  日常  80.4 → 78.5
+
+examples (word → full):
+  Excuse me, where is the restroom?
+    word: 以克斯克佑斯 密 魏尔 易兹 德 热斯特如姆  (80)
+    full: 以克斯克佑斯 密 魏 瑞兹 德 热斯特如姆  (82)
+  Does this road go to the train station?
+    word: 大兹 地斯 肉德 沟 兔 德 特任 斯代审  (91)
+    full: 德兹 地斯 肉德 沟 特 德 特任 斯代审  (90)
+  Does this bus go to the airport?
+    word: 大兹 地斯 巴斯 沟 兔 德 诶尔坡尔特  (77)
+    full: 德兹 地斯 巴斯 沟 特 底 诶尔坡尔特  (77)
+  Can I see the menu, please?
+    word: 看 艾 西 德 闷有 普利兹  (87)
+    full: 可 奈 西 德 闷有 普利兹  (83)
+  There are 4 of us.
+    word: 代尔 阿尔 佛尔 阿夫 阿斯  (80)
+    full: 代 惹 佛 惹夫 阿斯  (79)
+  What time does breakfast start?
+    word: 娃特 泰姆 大兹 布热克法斯特 斯大尔特  (84)
+    full: 娃特 泰姆 德兹 布热克法斯特 斯大尔特  (83)
+  I am just looking.
+    word: 艾 阿姆 扎斯特 露请  (78)
+    full: 艾 阿姆 扎斯特 露请  (78)
+  Can I return it?
+    word: 看 艾 蕊吞 易特  (82)
+    full: 可 奈 蕊特 逆特  (83)
+  I lost my passport.
+    word: 艾 洛斯特 迈 帕斯波尔特  (76)
+    full: 艾 洛斯特 迈 帕斯波尔特  (76)
+  My English is not very good.
+    word: 迈 英格里什 易兹 娜特 魏蕊 故德  (75)
+    full: 迈 英格里 西兹 娜特 魏蕊 故德  (78)
+  What time is it now?
+    word: 娃特 泰姆 易兹 易特 闹  (84)
+    full: 娃特 泰 密兹 易特 闹  (81)
+  We are late.
+    word: 魏 阿尔 勒特  (66)
+    full: 魏 尔 勒特  (63)
+  Is there a student discount?
+    word: 易兹 代尔 俄 斯杜胆特 地斯搞恩特  (82)
+    full: 易兹 代 惹 斯杜胆特 地斯搞恩特  (80)
+  My phone is dead.
+    word: 迈 否恩 易兹 代德  (80)
+    full: 迈 否 逆兹 代德  (76)
+  I need to check out at 2 p.m.
+    word: 艾 逆德 兔 柴克 奥特 阿特 兔 辟叶姆  (83)
+    full: 艾 逆德 特 柴 靠特 俄特 兔 辟叶姆  (81)

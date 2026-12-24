@@ -50,7 +50,41 @@ process.stdout.write(JSON.stringify(out));"""
     print(f"words: {len(words)} · mismatches: {len(bad)} · agreement {1 - len(bad) / len(words):.2%}")
     for w, p, j in bad[:10]:
         print(" ", w, "\n    py:", p, "\n    js:", j)
-    sys.exit(1 if bad else 0)
+
+    # 整句（句子级处理：数字、弱读、连读）
+    def cmu_pron(w):
+        w = w.lower()
+        if w in cmu:
+            return cmu[w].split()
+        for k in range(len(w) - 2, 1, -1):
+            if w[:k] in cmu and w[k:] in cmu:
+                return cmu[w[:k]].split() + cmu[w[k:]].split()
+        return None
+    sents = [json.loads(l)["en"] for l in open(ROOT / "data/eval/travel100.jsonl", encoding="utf-8")]
+    sents += [p["en"] for p in json.loads((ROOT / "docs/app/data/en.json").read_text())["PHRASEBOOK"]]
+    sents += ["My flight is at 8:30 a.m.", "Room 305, check-in at 2 p.m.", "It costs 1999 dollars, OK?", "I'd like an apple and an egg."]
+    js2 = r"""
+const fs=require('fs'), E=require('./docs/app/engine.js');
+E.init(JSON.parse(fs.readFileSync('docs/app/data/en.json')), JSON.parse(fs.readFileSync('docs/app/data/cmudict.json')));
+const out=JSON.parse(fs.readFileSync(0)).map(t=>E.analyze(t,{link:LINK}).words.map(w=>[w.text,w.weak,w.phones.map(p=>p.ipa+':'+p.danger.join('+')),
+  w.syllables.map(s=>[s.hanzi,s.pinyin_mark,s.light,s.linked,s.phones,s.danger])]));
+process.stdout.write(JSON.stringify(out));"""
+    bad2 = []
+    for link in (False, True):  # 默认（不连读）和打开连读两种都比
+        res = subprocess.run(["node", "-e", js2.replace("LINK", "true" if link else "false")], input=json.dumps(sents),
+                             capture_output=True, text=True, cwd=ROOT)
+        if res.returncode: print(res.stderr); sys.exit(1)
+        feats = ("norm", "weak", "link") if link else ("norm", "weak")
+        for t, j in zip(sents, json.loads(res.stdout)):
+            p = [[w["text"], w["weak"], [ph["ipa"] + ":" + "+".join(ph["danger"]) for ph in w["phones"]],
+                  [[s["hanzi"], s["pinyin_mark"], s["light"], s["linked"], s["phones"], s["danger"]] for s in w["syllables"]]]
+                 for w in E.analyze(t, features=feats, pron=cmu_pron)]
+            if p != j: bad2.append((t, p, j))
+    sents = sents * 2
+    print(f"sentences: {len(sents)} · mismatches: {len(bad2)} · agreement {1 - len(bad2) / len(sents):.2%}")
+    for t, p, j in bad2[:5]:
+        print(" ", t, "\n    py:", p, "\n    js:", j)
+    sys.exit(1 if bad or bad2 else 0)
 
 if __name__ == "__main__":
     main()

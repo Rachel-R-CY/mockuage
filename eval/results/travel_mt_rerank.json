@@ -1,0 +1,1700 @@
+[
+ {
+  "zh": "请问洗手间在哪里？",
+  "beam": "Where's the bathroom, please?",
+  "rerank": "Where's the bathroom, please?",
+  "cands": [
+   "Where's the bathroom, please?",
+   "Where's the bathroom?",
+   "Excuse me, where's the bathroom?",
+   "Excuse me. Where's the bathroom?"
+  ],
+  "sims": [
+   52.070105820105816,
+   53.60977455172623,
+   46.087935022848384,
+   47.37327615116464
+  ]
+ },
+ {
+  "zh": "最近的地铁站怎么走？",
+  "beam": "Where's the nearest subway station?",
+  "rerank": "How's the nearest subway station?",
+  "cands": [
+   "Where's the nearest subway station?",
+   "Where's the nearest subway?",
+   "Where's the nearest metro station?",
+   "How's the nearest subway station?"
+  ],
+  "sims": [
+   43.62433862433863,
+   30.267463400199983,
+   43.62433862433863,
+   71.8121693121693
+  ]
+ },
+ {
+  "zh": "这里离机场远吗？",
+  "beam": "Is this far from the airport?",
+  "rerank": "Is this far from the airport?",
+  "cands": [
+   "Is this far from the airport?",
+   "Is it far from the airport?",
+   "Is it far away from the airport?",
+   "Is this a long way from the airport?"
+  ],
+  "sims": [
+   20.911125398748734,
+   20.911125398748734,
+   20.911125398748734,
+   20.911125398748734
+  ]
+ },
+ {
+  "zh": "你能在地图上指给我看吗？",
+  "beam": "Can you show me on the map?",
+  "rerank": "Can you show me on the map?",
+  "cands": [
+   "Can you show me on the map?",
+   "Can you show me the map?",
+   "Could you show me on the map?",
+   "Can you show me that on the map?"
+  ],
+  "sims": [
+   50.97674983768682,
+   19.880445036530382,
+   50.97674983768682,
+   50.97674983768682
+  ]
+ },
+ {
+  "zh": "我迷路了。",
+  "beam": "I'm lost.",
+  "rerank": "I'm lost.",
+  "cands": [
+   "I'm lost.",
+   "I got lost.",
+   "I was lost.",
+   "I've lost my way."
+  ],
+  "sims": [
+   33.72203930620142,
+   28.84149703794788,
+   32.61710655591283,
+   31.167471819645726
+  ]
+ },
+ {
+  "zh": "走路要多久？",
+  "beam": "How long will it take to walk?",
+  "rerank": "How long will it take to walk?",
+  "cands": [
+   "How long will it take to walk?",
+   "How long does it take to walk?",
+   "How long is it gonna take to walk?",
+   "How long is it going to take to walk?"
+  ],
+  "sims": [
+   13.50415512465374,
+   8.028259473346179,
+   13.50415512465374,
+   13.50415512465374
+  ]
+ },
+ {
+  "zh": "博物馆在左边还是右边？",
+  "beam": "Is the museum on the left or the right?",
+  "rerank": "Is the museum on the left or the right?",
+  "cands": [
+   "Is the museum on the left or the right?",
+   "Is the museum on the left or on the right?",
+   "The museum on the left or the right?",
+   "The museum is on the left or the right?"
+  ],
+  "sims": [
+   87.72426647426647,
+   87.72426647426647,
+   87.72426647426647,
+   87.72426647426647
+  ]
+ },
+ {
+  "zh": "这条路通往火车站吗？",
+  "beam": "Is this the way to the train station?",
+  "rerank": "Is this the road to the train station?",
+  "cands": [
+   "Is this the way to the train station?",
+   "Is this the road to the train station?",
+   "Is this the way to the station?",
+   "Is this the way to the railway station?"
+  ],
+  "sims": [
+   15.787037037037036,
+   33.735526089334705,
+   10.397376543209877,
+   15.787037037037036
+  ]
+ },
+ {
+  "zh": "附近有超市吗？",
+  "beam": "Is there a supermarket around here?",
+  "rerank": "Is there a supermarket nearby?",
+  "cands": [
+   "Is there a supermarket around here?",
+   "Is there a supermarket nearby?",
+   "Is there a supermarket near here?",
+   "Are there supermarkets around here?"
+  ],
+  "sims": [
+   28.690476190476193,
+   73.45238095238095,
+   73.45238095238095,
+   28.690476190476193
+  ]
+ },
+ {
+  "zh": "请一直往前走。",
+  "beam": "Please keep going.",
+  "rerank": "Please keep going.",
+  "cands": [
+   "Please keep going.",
+   "Please keep moving forward.",
+   "Please keep moving.",
+   "Please just keep going."
+  ],
+  "sims": [
+   7.352941176470587,
+   7.352941176470587,
+   7.352941176470587,
+   7.352941176470587
+  ]
+ },
+ {
+  "zh": "一张去市中心的票多少钱？",
+  "beam": "How much for a ticket to downtown?",
+  "rerank": "How much for a ticket to downtown?",
+  "cands": [
+   "How much for a ticket to downtown?",
+   "How much is a ticket to downtown?",
+   "How much for a ticket downtown?",
+   "How much for a ticket to the city?"
+  ],
+  "sims": [
+   70.38174418554695,
+   70.38174418554695,
+   31.75097437353252,
+   20.18608442554582
+  ]
+ },
+ {
+  "zh": "下一班车几点开？",
+  "beam": "What time's the next bus?",
+  "rerank": "What time's the next train?",
+  "cands": [
+   "What time's the next bus?",
+   "What time's the next train?",
+   "What time is the next train?",
+   "What time is the next bus?"
+  ],
+  "sims": [
+   19.795754153886577,
+   26.831599200020246,
+   26.831599200020246,
+   19.795754153886577
+  ]
+ },
+ {
+  "zh": "请带我去这个地址。",
+  "beam": "Please take me to this address.",
+  "rerank": "Please take me to this address.",
+  "cands": [
+   "Please take me to this address.",
+   "Please, take me to this address.",
+   "Take me to this address, please.",
+   "Please take me to the address."
+  ],
+  "sims": [
+   86.26917130700087,
+   86.26917130700087,
+   34.16976027008577,
+   29.23632880529432
+  ]
+ },
+ {
+  "zh": "我要在哪一站下车？",
+  "beam": "Which stop do I have to get off?",
+  "rerank": "Which station do I have to get off?",
+  "cands": [
+   "Which stop do I have to get off?",
+   "Which station do I have to get off?",
+   "Which stop am I going to get off?",
+   "Which stop am I gonna get off?"
+  ],
+  "sims": [
+   11.883225840281055,
+   15.277777777777777,
+   11.883225840281055,
+   11.883225840281055
+  ]
+ },
+ {
+  "zh": "这趟车去机场吗？",
+  "beam": "Is this train going to the airport?",
+  "rerank": "Is this train going to the airport?",
+  "cands": [
+   "Is this train going to the airport?",
+   "Is this bus going to the airport?",
+   "Are you going to the airport?",
+   "Is this train to the airport?"
+  ],
+  "sims": [
+   26.963322938043,
+   24.307745638725216,
+   25.122578980251543,
+   19.015233829790994
+  ]
+ },
+ {
+  "zh": "我的航班是早上八点半。",
+  "beam": "My flight is 8:30 in the morning.",
+  "rerank": "My flight is 8:30 in the morning.",
+  "cands": [
+   "My flight is 8:30 in the morning.",
+   "My flight is 8:30 a.m.",
+   "My flight is at 8:30 in the morning.",
+   "My flight is at 8:30 a.m."
+  ],
+  "sims": [
+   56.91678603188189,
+   50.89706589706589,
+   56.91678603188189,
+   56.91678603188189
+  ]
+ },
+ {
+  "zh": "我可以用信用卡付车费吗？",
+  "beam": "Can I use my credit card to pay for the car?",
+  "rerank": "Can I pay for the car with a credit card?",
+  "cands": [
+   "Can I use my credit card to pay for the car?",
+   "Can I pay for the car with a credit card?",
+   "Can I use the credit card to pay for the car?",
+   "Can I use a credit card to pay for the car?"
+  ],
+  "sims": [
+   47.36948092806311,
+   59.09235313234967,
+   59.09235313234967,
+   59.09235313234967
+  ]
+ },
+ {
+  "zh": "请在这里停车。",
+  "beam": "Please stop here.",
+  "rerank": "Please stop here.",
+  "cands": [
+   "Please stop here.",
+   "Stop here, please.",
+   "Please pull over here.",
+   "Please, stop here."
+  ],
+  "sims": [
+   23.624272651704068,
+   23.624272651704068,
+   12.663885578069129,
+   10.226741467975687
+  ]
+ },
+ {
+  "zh": "火车晚点了吗？",
+  "beam": "The train's late?",
+  "rerank": "Is the train late?",
+  "cands": [
+   "The train's late?",
+   "Is the train late?",
+   "Is the train a little late?",
+   "Was the train a little late?"
+  ],
+  "sims": [
+   10.226741467975687,
+   24.34979544126242,
+   22.47153341623388,
+   22.47153341623388
+  ]
+ },
+ {
+  "zh": "我需要买两张票。",
+  "beam": "I need two tickets.",
+  "rerank": "I need to buy two tickets.",
+  "cands": [
+   "I need two tickets.",
+   "I need to buy two tickets.",
+   "I need to get two tickets.",
+   "I'm gonna need two tickets."
+  ],
+  "sims": [
+   29.218761424288946,
+   44.148814428270626,
+   44.148814428270626,
+   29.218761424288946
+  ]
+ },
+ {
+  "zh": "我想要一杯咖啡。",
+  "beam": "I want a cup of coffee.",
+  "rerank": "I want a coffee.",
+  "cands": [
+   "I want a cup of coffee.",
+   "I'd like a cup of coffee.",
+   "I want a coffee.",
+   "I'd like a coffee."
+  ],
+  "sims": [
+   21.521437243260326,
+   21.521437243260326,
+   31.847544178282156,
+   21.521437243260326
+  ]
+ },
+ {
+  "zh": "可以给我看一下菜单吗？",
+  "beam": "Can I see the menu?",
+  "rerank": "May I see the menu?",
+  "cands": [
+   "Can I see the menu?",
+   "May I see the menu?",
+   "Can I have a look at the menu?",
+   "Can I see the menu, please?"
+  ],
+  "sims": [
+   13.544736983436481,
+   18.153313508301462,
+   13.544736983436481,
+   13.544736983436481
+  ]
+ },
+ {
+  "zh": "我对花生过敏。",
+  "beam": "I'm allergic to peanuts.",
+  "rerank": "I'm allergic to peanuts.",
+  "cands": [
+   "I'm allergic to peanuts.",
+   "I was allergic to peanuts.",
+   "- I'm allergic to peanuts.",
+   "I have an allergy to peanuts."
+  ],
+  "sims": [
+   77.57103344229319,
+   77.57103344229319,
+   73.45238095238095,
+   77.57103344229319
+  ]
+ },
+ {
+  "zh": "请不要放花生。",
+  "beam": "Please don't put peanuts.",
+  "rerank": "Please don't put peanuts.",
+  "cands": [
+   "Please don't put peanuts.",
+   "Please don't leave peanuts.",
+   "Please don't play peanuts.",
+   "Please don't release peanuts."
+  ],
+  "sims": [
+   77.57103344229319,
+   23.571428571428573,
+   32.06349206349206,
+   32.06349206349206
+  ]
+ },
+ {
+  "zh": "这道菜辣吗？",
+  "beam": "Is this dish hot?",
+  "rerank": "Is this dish hot?",
+  "cands": [
+   "Is this dish hot?",
+   "Is the dish hot?",
+   "Is this one hot?",
+   "Is this a hot dish?"
+  ],
+  "sims": [
+   8.333333333333332,
+   3.4482758620689653,
+   5.555555555555555,
+   8.333333333333332
+  ]
+ },
+ {
+  "zh": "我吃素。",
+  "beam": "I'm vegetarian.",
+  "rerank": "I'm vegetarian.",
+  "cands": [
+   "I'm vegetarian.",
+   "I'm a vegetarian.",
+   "I'm vegan.",
+   "- I'm a vegetarian."
+  ],
+  "sims": [
+   10.869565217391303,
+   10.869565217391303,
+   10.869565217391303,
+   10.416666666666668
+  ]
+ },
+ {
+  "zh": "请给我一杯水。",
+  "beam": "Give me a glass of water, please.",
+  "rerank": "Give me a glass of water, please.",
+  "cands": [
+   "Give me a glass of water, please.",
+   "Please give me a glass of water.",
+   "Can I have a glass of water, please?",
+   "Can I get a glass of water, please?"
+  ],
+  "sims": [
+   77.57103344229319,
+   77.57103344229319,
+   45.1060137169622,
+   45.1060137169622
+  ]
+ },
+ {
+  "zh": "买单。",
+  "beam": "Pay the bill.",
+  "rerank": "Pay the bill.",
+  "cands": [
+   "Pay the bill.",
+   "Pay for it.",
+   "The bill.",
+   "Pay the bills."
+  ],
+  "sims": [
+   33.55457227138643,
+   0.0,
+   17.857142857142854,
+   33.55457227138643
+  ]
+ },
+ {
+  "zh": "我们一共四个人。",
+  "beam": "There are four of us.",
+  "rerank": "There's four of us.",
+  "cands": [
+   "There are four of us.",
+   "There's four of us.",
+   "There were four of us.",
+   "Four of us."
+  ],
+  "sims": [
+   21.521437243260326,
+   26.60955347871236,
+   21.521437243260326,
+   26.60955347871236
+  ]
+ },
+ {
+  "zh": "有什么推荐的吗？",
+  "beam": "What do you recommend?",
+  "rerank": "Anything to recommend?",
+  "cands": [
+   "What do you recommend?",
+   "Anything to recommend?",
+   "Do you have any recommendations?",
+   "What's your recommendation?"
+  ],
+  "sims": [
+   14.186482673877629,
+   16.32331419565462,
+   15.873015873015872,
+   14.186482673877629
+  ]
+ },
+ {
+  "zh": "我预订了一个房间。",
+  "beam": "I booked a room.",
+  "rerank": "I booked a room.",
+  "cands": [
+   "I booked a room.",
+   "I've booked a room.",
+   "I reserved a room.",
+   "I've reserved a room."
+  ],
+  "sims": [
+   55.55165280284844,
+   17.75510204081633,
+   17.774043433298857,
+   17.774043433298857
+  ]
+ },
+ {
+  "zh": "几点退房？",
+  "beam": "What time's the check-out?",
+  "rerank": "What time's the check-out?",
+  "cands": [
+   "What time's the check-out?",
+   "What time did you check out?",
+   "What time do you check out?",
+   "What time is the check-out?"
+  ],
+  "sims": [
+   54.333333333333336,
+   11.069482288828338,
+   11.495176848874598,
+   11.955469506292353
+  ]
+ },
+ {
+  "zh": "无线网络密码是多少？",
+  "beam": "What's the Wi-Fi password?",
+  "rerank": "What's the Wireless Web Password?",
+  "cands": [
+   "What's the Wi-Fi password?",
+   "What's the Wi-Fi code?",
+   "What's the Wireless Web Password?",
+   "What's the Wireless Web password?"
+  ],
+  "sims": [
+   10.557797658805192,
+   10.557797658805192,
+   57.718253968253975,
+   57.718253968253975
+  ]
+ },
+ {
+  "zh": "空调坏了。",
+  "beam": "The air conditioner's broken.",
+  "rerank": "The air conditioner's broken.",
+  "cands": [
+   "The air conditioner's broken.",
+   "Air conditioning's broken.",
+   "The air conditioning's broken.",
+   "The air conditioner is broken."
+  ],
+  "sims": [
+   72.57346393588602,
+   72.57346393588602,
+   72.57346393588602,
+   72.57346393588602
+  ]
+ },
+ {
+  "zh": "可以帮我保管行李吗？",
+  "beam": "Can you help me with my luggage?",
+  "rerank": "Can you take care of my luggage for me?",
+  "cands": [
+   "Can you take care of my luggage for me?",
+   "Can you help me with my luggage?",
+   "Can you take care of my luggage?",
+   "Can you help me with the luggage?"
+  ],
+  "sims": [
+   15.316634967380411,
+   16.322199135289424,
+   12.191799038725106,
+   16.322199135289424
+  ]
+ },
+ {
+  "zh": "早餐几点开始？",
+  "beam": "What time does breakfast start?",
+  "rerank": "What time is breakfast?",
+  "cands": [
+   "What time does breakfast start?",
+   "What time does breakfast begin?",
+   "What time is breakfast?",
+   "What time's breakfast?"
+  ],
+  "sims": [
+   14.218151340996169,
+   14.218151340996169,
+   29.763585038814398,
+   10.226741467975687
+  ]
+ },
+ {
+  "zh": "我想多住一晚。",
+  "beam": "I want to stay one more night.",
+  "rerank": "I want to stay one more night.",
+  "cands": [
+   "I want to stay one more night.",
+   "I'd like to stay one more night.",
+   "I want to stay an extra night.",
+   "I want to stay another night."
+  ],
+  "sims": [
+   24.34979544126242,
+   24.34979544126242,
+   24.34979544126242,
+   15.551463065275218
+  ]
+ },
+ {
+  "zh": "房间里没有毛巾。",
+  "beam": "There are no towels in the room.",
+  "rerank": "There are no towels in the room.",
+  "cands": [
+   "There are no towels in the room.",
+   "There's no towels in the room.",
+   "There were no towels in the room.",
+   "There's no towel in the room."
+  ],
+  "sims": [
+   83.07482317905449,
+   83.07482317905449,
+   83.07482317905449,
+   83.07482317905449
+  ]
+ },
+ {
+  "zh": "明天早上七点叫我起床。",
+  "beam": "Get me up tomorrow at 7:00 a.m.",
+  "rerank": "I'll be up tomorrow at 7:00 a.m.",
+  "cands": [
+   "Get me up tomorrow at 7:00 a.m.",
+   "I'll be up tomorrow at 7:00 a.m.",
+   "Get me up at 7:00 tomorrow morning.",
+   "I'll get up at 7:00 tomorrow morning."
+  ],
+  "sims": [
+   28.668223079848794,
+   46.94701576599334,
+   28.668223079848794,
+   25.594587335250846
+  ]
+ },
+ {
+  "zh": "我的房间号是三零五。",
+  "beam": "My room number is 305.",
+  "rerank": "My room number is 305.",
+  "cands": [
+   "My room number is 305.",
+   "My room number is thirty-five.",
+   "My room number is three-five."
+  ],
+  "sims": [
+   31.197089947089946,
+   31.968286110914008,
+   31.968286110914008
+  ]
+ },
+ {
+  "zh": "这个多少钱？",
+  "beam": "How much is this?",
+  "rerank": "How much is this?",
+  "cands": [
+   "How much is this?",
+   "How much for this?",
+   "How much for this one?",
+   "How much is this one?"
+  ],
+  "sims": [
+   59.166666666666664,
+   59.166666666666664,
+   59.166666666666664,
+   59.166666666666664
+  ]
+ },
+ {
+  "zh": "可以便宜一点吗？",
+  "beam": "Can you make it cheaper?",
+  "rerank": "Can you make it cheaper?",
+  "cands": [
+   "Can you make it cheaper?",
+   "Can we make it cheaper?",
+   "Can it be cheaper?",
+   "Can't you make it cheaper?"
+  ],
+  "sims": [
+   39.107142857142854,
+   13.095238095238097,
+   13.823437009110902,
+   12.759836674090572
+  ]
+ },
+ {
+  "zh": "我只是看看。",
+  "beam": "I'm just looking.",
+  "rerank": "I'm just looking at it.",
+  "cands": [
+   "I'm just looking.",
+   "I was just looking.",
+   "I'm just looking at it.",
+   "I'm just seeing."
+  ],
+  "sims": [
+   21.13371154467045,
+   21.13371154467045,
+   36.21449559255632,
+   37.77777777777778
+  ]
+ },
+ {
+  "zh": "有大一号的吗？",
+  "beam": "Do you have a number one?",
+  "rerank": "You got a big one?",
+  "cands": [
+   "Do you have a number one?",
+   "You got a number one?",
+   "Is there a big one?",
+   "You got a big one?"
+  ],
+  "sims": [
+   7.142857142857142,
+   7.142857142857142,
+   12.3015873015873,
+   23.571428571428573
+  ]
+ },
+ {
+  "zh": "我可以试穿吗？",
+  "beam": "Can I try it on?",
+  "rerank": "May I try it on?",
+  "cands": [
+   "Can I try it on?",
+   "May I try it on?",
+   "Can I try them on?",
+   "- Can I try it on?"
+  ],
+  "sims": [
+   19.025078890549743,
+   73.45238095238095,
+   19.025078890549743,
+   18.41269841269841
+  ]
+ },
+ {
+  "zh": "可以刷卡吗？",
+  "beam": "Can I use your card?",
+  "rerank": "Can I swipe the card?",
+  "cands": [
+   "Can I swipe the card?",
+   "Can I swipe the cards?",
+   "Can you swipe the card?",
+   "Can you swipe the cards?"
+  ],
+  "sims": [
+   19.16666666666666,
+   19.16666666666666,
+   19.16666666666666,
+   19.16666666666666
+  ]
+ },
+ {
+  "zh": "我要这个。",
+  "beam": "I want this.",
+  "rerank": "I want this.",
+  "cands": [
+   "I want this.",
+   "I'll take this.",
+   "I'm gonna take this.",
+   "I'll take this one."
+  ],
+  "sims": [
+   72.57346393588602,
+   17.0,
+   26.0,
+   22.20659163987138
+  ]
+ },
+ {
+  "zh": "可以给我一个袋子吗？",
+  "beam": "Can I have a bag?",
+  "rerank": "Can I have a bag?",
+  "cands": [
+   "Can I have a bag?",
+   "Can you give me a bag?",
+   "Can I get a bag?",
+   "Can I have a bag, please?"
+  ],
+  "sims": [
+   59.333448823374546,
+   57.718253968253975,
+   21.40982794668742,
+   13.427155248716588
+  ]
+ },
+ {
+  "zh": "一共二十五美元。",
+  "beam": "Twenty-five dollars.",
+  "rerank": "Twenty-five dollars.",
+  "cands": [
+   "Twenty-five dollars.",
+   "That's $25.",
+   "Twenty-five dollars in total.",
+   "That'll be $25."
+  ],
+  "sims": [
+   13.062476607168206,
+   0.0,
+   16.32331419565462,
+   8.53221957040573
+  ]
+ },
+ {
+  "zh": "可以退货吗？",
+  "beam": "Can we return it?",
+  "rerank": "May I return the goods?",
+  "cands": [
+   "Can we return it?",
+   "Can we return the goods?",
+   "Can I return it?",
+   "May I return the goods?"
+  ],
+  "sims": [
+   2.6041666666666665,
+   4.901960784313726,
+   2.6881720430107525,
+   12.680237489397797
+  ]
+ },
+ {
+  "zh": "救命！",
+  "beam": "Help!",
+  "rerank": "Help!",
+  "cands": [
+   "Help!",
+   "Help me!",
+   "Help! Help!",
+   "- Help!"
+  ],
+  "sims": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "zh": "请叫救护车。",
+  "beam": "Call an ambulance, please.",
+  "rerank": "Call an ambulance, please.",
+  "cands": [
+   "Call an ambulance, please.",
+   "Please call an ambulance.",
+   "Call for an ambulance, please.",
+   "Call the ambulance, please."
+  ],
+  "sims": [
+   75.37154989384288,
+   4.4642857142857135,
+   75.37154989384288,
+   75.37154989384288
+  ]
+ },
+ {
+  "zh": "我的钱包被偷了。",
+  "beam": "My wallet was stolen.",
+  "rerank": "My wallet was stolen.",
+  "cands": [
+   "My wallet was stolen.",
+   "My purse was stolen.",
+   "My wallet's been stolen.",
+   "My wallet has been stolen."
+  ],
+  "sims": [
+   83.07482317905449,
+   83.07482317905449,
+   83.07482317905449,
+   83.07482317905449
+  ]
+ },
+ {
+  "zh": "最近的医院在哪里？",
+  "beam": "Where's the nearest hospital?",
+  "rerank": "Where's the nearest hospital?",
+  "cands": [
+   "Where's the nearest hospital?",
+   "Where is the nearest hospital?",
+   "- Where's the nearest hospital?",
+   "And where's the nearest hospital?"
+  ],
+  "sims": [
+   83.40608465608467,
+   83.40608465608467,
+   80.7971795938625,
+   83.40608465608467
+  ]
+ },
+ {
+  "zh": "我需要看医生。",
+  "beam": "I need to see a doctor.",
+  "rerank": "I need to see the doctor.",
+  "cands": [
+   "I need to see a doctor.",
+   "I need a doctor.",
+   "I need to see the doctor.",
+   "- I need to see a doctor."
+  ],
+  "sims": [
+   77.57103344229319,
+   30.22716170004885,
+   100.0,
+   73.45238095238095
+  ]
+ },
+ {
+  "zh": "我头疼。",
+  "beam": "I have a headache.",
+  "rerank": "I have a headache.",
+  "cands": [
+   "I have a headache.",
+   "My head hurts.",
+   "I've got a headache.",
+   "I'm having a headache."
+  ],
+  "sims": [
+   68.86227544910179,
+   68.86227544910179,
+   68.86227544910179,
+   29.461279461279453
+  ]
+ },
+ {
+  "zh": "我的护照丢了。",
+  "beam": "I lost my passport.",
+  "rerank": "I lost my passport.",
+  "cands": [
+   "I lost my passport.",
+   "My passport is missing.",
+   "I've lost my passport.",
+   "My passport's missing."
+  ],
+  "sims": [
+   77.57103344229319,
+   31.071428571428573,
+   77.57103344229319,
+   31.071428571428573
+  ]
+ },
+ {
+  "zh": "请报警。",
+  "beam": "Please call the police.",
+  "rerank": "Please call the police.",
+  "cands": [
+   "Please call the police.",
+   "Call the police, please.",
+   "Please, call the police.",
+   "Please report to the police."
+  ],
+  "sims": [
+   68.86227544910179,
+   68.86227544910179,
+   68.86227544910179,
+   17.045454545454543
+  ]
+ },
+ {
+  "zh": "我对青霉素过敏。",
+  "beam": "I'm allergic to penicillin.",
+  "rerank": "I'm allergic to penicillin.",
+  "cands": [
+   "I'm allergic to penicillin.",
+   "I was allergic to penicillin.",
+   "I am allergic to penicillin.",
+   "I have an allergy to penicillin."
+  ],
+  "sims": [
+   83.07482317905449,
+   83.07482317905449,
+   83.07482317905449,
+   83.07482317905449
+  ]
+ },
+ {
+  "zh": "附近有药店吗？",
+  "beam": "Is there a pharmacy around here?",
+  "rerank": "Is there a drugstore around here?",
+  "cands": [
+   "Is there a pharmacy around here?",
+   "Is there a drugstore around here?",
+   "Is there a pharmacy nearby?",
+   "Is there a drugstore nearby?"
+  ],
+  "sims": [
+   28.690476190476193,
+   73.45238095238095,
+   73.45238095238095,
+   73.45238095238095
+  ]
+ },
+ {
+  "zh": "谢谢你的帮助。",
+  "beam": "Thank you for your help.",
+  "rerank": "Thank you for your help.",
+  "cands": [
+   "Thank you for your help.",
+   "Thanks for your help.",
+   "Thanks for the help.",
+   "Thank you for helping."
+  ],
+  "sims": [
+   77.57103344229319,
+   77.57103344229319,
+   77.57103344229319,
+   77.57103344229319
+  ]
+ },
+ {
+  "zh": "很高兴认识你。",
+  "beam": "Nice to meet you.",
+  "rerank": "Nice to meet you.",
+  "cands": [
+   "Nice to meet you.",
+   "It's nice to meet you.",
+   "It was nice to meet you.",
+   "Nice meeting you."
+  ],
+  "sims": [
+   77.57103344229319,
+   77.57103344229319,
+   77.57103344229319,
+   77.57103344229319
+  ]
+ },
+ {
+  "zh": "我来自中国。",
+  "beam": "I'm from China.",
+  "rerank": "I'm from China.",
+  "cands": [
+   "I'm from China.",
+   "I am from China.",
+   "I come from China.",
+   "- I'm from China."
+  ],
+  "sims": [
+   75.37154989384288,
+   75.37154989384288,
+   75.37154989384288,
+   59.166666666666664
+  ]
+ },
+ {
+  "zh": "我的英语不太好。",
+  "beam": "My English isn't very good.",
+  "rerank": "My English isn't very good.",
+  "cands": [
+   "My English isn't very good.",
+   "My English is not very good.",
+   "My English isn't good.",
+   "My English is not good."
+  ],
+  "sims": [
+   42.589553303839025,
+   42.589553303839025,
+   42.589553303839025,
+   42.589553303839025
+  ]
+ },
+ {
+  "zh": "请说慢一点。",
+  "beam": "Slow down, please.",
+  "rerank": "Slow down, please.",
+  "cands": [
+   "Slow down, please.",
+   "Please slow down.",
+   "Please, slow down.",
+   "Just slow down, please."
+  ],
+  "sims": [
+   18.518518518518515,
+   18.518518518518515,
+   18.518518518518515,
+   8.333333333333332
+  ]
+ },
+ {
+  "zh": "你能再说一遍吗？",
+  "beam": "Can you say that again?",
+  "rerank": "Can you say that again?",
+  "cands": [
+   "Can you say that again?",
+   "Can you say it again?",
+   "Could you say that again?",
+   "Can you repeat that?"
+  ],
+  "sims": [
+   79.70238095238096,
+   79.70238095238096,
+   79.70238095238096,
+   79.70238095238096
+  ]
+ },
+ {
+  "zh": "没关系。",
+  "beam": "It's okay.",
+  "rerank": "It's all right.",
+  "cands": [
+   "It's okay.",
+   "It's all right.",
+   "That's okay.",
+   "It's OK."
+  ],
+  "sims": [
+   4.464285714285714,
+   100.0,
+   100.0,
+   4.8076923076923075
+  ]
+ },
+ {
+  "zh": "祝你有美好的一天。",
+  "beam": "Have a nice day.",
+  "rerank": "Have a good day.",
+  "cands": [
+   "Have a nice day.",
+   "Have a good day.",
+   "Have a great day.",
+   "Have a wonderful day."
+  ],
+  "sims": [
+   7.818627450980391,
+   33.30026455026456,
+   7.818627450980391,
+   7.818627450980391
+  ]
+ },
+ {
+  "zh": "对不起，我听不懂。",
+  "beam": "I'm sorry, I don't understand.",
+  "rerank": "I'm sorry, I don't understand.",
+  "cands": [
+   "I'm sorry, I don't understand.",
+   "Sorry, I don't understand.",
+   "I'm sorry, I don't get it.",
+   "I'm sorry. I don't understand."
+  ],
+  "sims": [
+   16.194594189877208,
+   16.194594189877208,
+   16.194594189877208,
+   16.603242481900775
+  ]
+ },
+ {
+  "zh": "你会说中文吗？",
+  "beam": "Do you speak Chinese?",
+  "rerank": "Do you speak Chinese?",
+  "cands": [
+   "Do you speak Chinese?",
+   "Can you speak Chinese?",
+   "You speak Chinese?",
+   "- Do you speak Chinese?"
+  ],
+  "sims": [
+   73.45238095238095,
+   73.45238095238095,
+   73.45238095238095,
+   70.13535800849233
+  ]
+ },
+ {
+  "zh": "现在几点了？",
+  "beam": "What time is it?",
+  "rerank": "What time is it now?",
+  "cands": [
+   "What time is it?",
+   "- What time is it?",
+   "What time is it now?",
+   "Now what time is it?"
+  ],
+  "sims": [
+   31.249999999999993,
+   23.946731234866828,
+   59.166666666666664,
+   59.166666666666664
+  ]
+ },
+ {
+  "zh": "商店几点关门？",
+  "beam": "What time is the store closed?",
+  "rerank": "What time is the store closed?",
+  "cands": [
+   "What time is the store closed?",
+   "What time does the store close?",
+   "What time is the shop closed?",
+   "What time's the store closed?"
+  ],
+  "sims": [
+   23.571428571428573,
+   14.218151340996169,
+   14.218151340996169,
+   13.823926826733187
+  ]
+ },
+ {
+  "zh": "我们明天见。",
+  "beam": "I'll see you tomorrow.",
+  "rerank": "I'll see you tomorrow.",
+  "cands": [
+   "I'll see you tomorrow.",
+   "See you tomorrow.",
+   "We'll see you tomorrow.",
+   "- I'll see you tomorrow."
+  ],
+  "sims": [
+   43.72623574144487,
+   43.72623574144487,
+   43.72623574144487,
+   31.249999999999993
+  ]
+ },
+ {
+  "zh": "我下午三点有个约会。",
+  "beam": "I have a date at 3:00 p.m.",
+  "rerank": "I have a date at 3:00 p.m.",
+  "cands": [
+   "I have a date at 3:00 p.m.",
+   "I have an appointment at 3:00 p.m.",
+   "I've got a date at 3:00 p.m.",
+   "I have a date at 3 p.m."
+  ],
+  "sims": [
+   88.39782765520151,
+   18.846321407177477,
+   88.39782765520151,
+   41.294578193132345
+  ]
+ },
+ {
+  "zh": "我会在这里待五天。",
+  "beam": "I'll stay here for five days.",
+  "rerank": "I'll be here for five days.",
+  "cands": [
+   "I'll stay here for five days.",
+   "I'll be here for five days.",
+   "I'll stay here five days.",
+   "I'll be here five days."
+  ],
+  "sims": [
+   40.51960415097498,
+   86.26917130700087,
+   14.426696783908788,
+   47.00157440930073
+  ]
+ },
+ {
+  "zh": "博物馆周一开门吗？",
+  "beam": "Is the museum open on Monday?",
+  "rerank": "Is the museum open on Monday?",
+  "cands": [
+   "Is the museum open on Monday?",
+   "Is the museum open Monday?",
+   "Does the museum open on Monday?",
+   "Does the museum open Monday?"
+  ],
+  "sims": [
+   19.282239556629797,
+   19.282239556629797,
+   19.282239556629797,
+   19.282239556629797
+  ]
+ },
+ {
+  "zh": "请等一下。",
+  "beam": "Please wait.",
+  "rerank": "Just a moment, please.",
+  "cands": [
+   "Please wait.",
+   "Just a moment, please.",
+   "One moment, please.",
+   "Just a minute, please."
+  ],
+  "sims": [
+   22.20659163987138,
+   72.57346393588602,
+   14.492753623188406,
+   72.57346393588602
+  ]
+ },
+ {
+  "zh": "我们迟到了。",
+  "beam": "We're late.",
+  "rerank": "We're late.",
+  "cands": [
+   "We're late.",
+   "We are late.",
+   "- We're late.",
+   "We were late."
+  ],
+  "sims": [
+   75.37154989384288,
+   75.37154989384288,
+   59.166666666666664,
+   75.37154989384288
+  ]
+ },
+ {
+  "zh": "演出几点开始？",
+  "beam": "What time does the show start?",
+  "rerank": "What time does the show start?",
+  "cands": [
+   "What time does the show start?",
+   "What time does the show begin?",
+   "What time does it start?",
+   "What time is the show?"
+  ],
+  "sims": [
+   7.109075670498084,
+   7.109075670498084,
+   7.5396825396825395,
+   7.775731532637609
+  ]
+ },
+ {
+  "zh": "十分钟后见。",
+  "beam": "See you in ten minutes.",
+  "rerank": "See you in ten minutes.",
+  "cands": [
+   "See you in ten minutes.",
+   "I'll see you in ten minutes.",
+   "See you in 10 minutes.",
+   "I'll see you in 10 minutes."
+  ],
+  "sims": [
+   75.37154989384288,
+   75.37154989384288,
+   75.37154989384288,
+   75.37154989384288
+  ]
+ },
+ {
+  "zh": "可以帮我们拍张照吗？",
+  "beam": "Can you take a picture for us?",
+  "rerank": "Can you take a picture of us?",
+  "cands": [
+   "Can you take a picture for us?",
+   "Can you take a picture of us?",
+   "Can you take a picture for us, please?",
+   "Could you take a picture for us?"
+  ],
+  "sims": [
+   30.467392670856263,
+   43.62433862433863,
+   16.128946540479408,
+   15.787037037037036
+  ]
+ },
+ {
+  "zh": "这里可以拍照吗？",
+  "beam": "Can I take a picture here?",
+  "rerank": "Can I take a picture here?",
+  "cands": [
+   "Can I take a picture here?",
+   "Can we take a picture here?",
+   "Can we take pictures here?",
+   "Can you take a picture here?"
+  ],
+  "sims": [
+   25.50408075176772,
+   24.86683558176518,
+   24.86683558176518,
+   19.795754153886577
+  ]
+ },
+ {
+  "zh": "门票多少钱？",
+  "beam": "How much is the ticket?",
+  "rerank": "How much is the ticket?",
+  "cands": [
+   "How much is the ticket?",
+   "How much for the tickets?",
+   "How much for the ticket?",
+   "How much for tickets?"
+  ],
+  "sims": [
+   43.997429305912604,
+   43.997429305912604,
+   43.997429305912604,
+   43.997429305912604
+  ]
+ },
+ {
+  "zh": "有中文导游吗？",
+  "beam": "Do you have a Chinese tour guide?",
+  "rerank": "Do you have a Chinese tour guide?",
+  "cands": [
+   "Do you have a Chinese tour guide?",
+   "Do you have a Chinese guide?",
+   "Do you have Chinese guides?",
+   "Is there a Chinese tour guide?"
+  ],
+  "sims": [
+   22.844850875297173,
+   11.947584789311408,
+   11.947584789311408,
+   23.571428571428573
+  ]
+ },
+ {
+  "zh": "学生有优惠吗？",
+  "beam": "Does the student have a discount?",
+  "rerank": "Does the student have a discount?",
+  "cands": [
+   "Does the student have a discount?",
+   "Do students have a discount?",
+   "Do you have a student discount?",
+   "Does the student have a preference?"
+  ],
+  "sims": [
+   18.41269841269841,
+   18.41269841269841,
+   11.947584789311408,
+   18.41269841269841
+  ]
+ },
+ {
+  "zh": "这个景点值得去吗？",
+  "beam": "Is this site worth going to?",
+  "rerank": "Is this location worth going to?",
+  "cands": [
+   "Is this site worth going to?",
+   "Is it worth it?",
+   "Is this location worth going to?",
+   "Is this spot worth going to?"
+  ],
+  "sims": [
+   26.984126984126984,
+   12.952898550724637,
+   39.411375661375665,
+   26.984126984126984
+  ]
+ },
+ {
+  "zh": "从哪里可以看到日落？",
+  "beam": "Where can you see the sunset?",
+  "rerank": "Where can you see the sunset?",
+  "cands": [
+   "Where can you see the sunset?",
+   "Where can we see the sunset?",
+   "Where can I see the sunset?",
+   "Where do you see the sunset?"
+  ],
+  "sims": [
+   23.955026455026452,
+   23.43073970549758,
+   23.955026455026452,
+   24.505192041046012
+  ]
+ },
+ {
+  "zh": "出口在哪里？",
+  "beam": "Where's the exit?",
+  "rerank": "Where's the exit?",
+  "cands": [
+   "Where's the exit?",
+   "Where are the exits?",
+   "Where is the exit?",
+   "- Where's the exit?"
+  ],
+  "sims": [
+   59.166666666666664,
+   59.166666666666664,
+   59.166666666666664,
+   26.87350316301022
+  ]
+ },
+ {
+  "zh": "我想买两张成人票。",
+  "beam": "I want to buy two adult tickets.",
+  "rerank": "I want to buy two adult tickets.",
+  "cands": [
+   "I want to buy two adult tickets.",
+   "I'd like to buy two adult tickets.",
+   "I want two adult tickets.",
+   "I'd like two adult tickets."
+  ],
+  "sims": [
+   86.26917130700087,
+   86.26917130700087,
+   37.58224886679339,
+   37.58224886679339
+  ]
+ },
+ {
+  "zh": "这个可以带进去吗？",
+  "beam": "Can I bring this in?",
+  "rerank": "Can I bring this in?",
+  "cands": [
+   "Can I bring this in?",
+   "Can you bring this in?",
+   "Can we bring this in?",
+   "Can you take this in?"
+  ],
+  "sims": [
+   13.123085491506545,
+   13.123085491506545,
+   12.83375129075085,
+   7.818627450980391
+  ]
+ },
+ {
+  "zh": "可以借用一下你的充电器吗？",
+  "beam": "Can I borrow your charger?",
+  "rerank": "Can I borrow your charger?",
+  "cands": [
+   "Can I borrow your charger?",
+   "May I borrow your charger?",
+   "Can I borrow your charger, please?",
+   "Could I borrow your charger?"
+  ],
+  "sims": [
+   70.6361693861694,
+   70.6361693861694,
+   70.6361693861694,
+   70.6361693861694
+  ]
+ },
+ {
+  "zh": "我的手机没电了。",
+  "beam": "My phone's dead.",
+  "rerank": "My phone's dead.",
+  "cands": [
+   "My phone's dead.",
+   "My phone's out of power.",
+   "My phone's out.",
+   "My phone's running out of power."
+  ],
+  "sims": [
+   83.07482317905449,
+   83.07482317905449,
+   83.07482317905449,
+   20.33730158730159
+  ]
+ },
+ {
+  "zh": "哪里可以换钱？",
+  "beam": "Where can I change the money?",
+  "rerank": "Where can I change the money?",
+  "cands": [
+   "Where can I change the money?",
+   "Where can I change money?",
+   "Where can I get the money?",
+   "Where do I get the money?"
+  ],
+  "sims": [
+   67.2312947311139,
+   67.2312947311139,
+   6.06060606060606,
+   4.901960784313726
+  ]
+ },
+ {
+  "zh": "这里有免费的无线网络吗？",
+  "beam": "Is there a free wireless network here?",
+  "rerank": "Is there a free Wi-Fi?",
+  "cands": [
+   "Is there a free wireless network here?",
+   "Is there a free wireless network?",
+   "Is there a free Wi-Fi?",
+   "Is there a free wireless network in here?"
+  ],
+  "sims": [
+   48.52481541959439,
+   25.066966792385077,
+   70.38174418554695,
+   48.52481541959439
+  ]
+ },
+ {
+  "zh": "我在找这个地方。",
+  "beam": "I'm looking for this place.",
+  "rerank": "I'm looking for this place.",
+  "cands": [
+   "I'm looking for this place.",
+   "I was looking for this place.",
+   "I'm looking for the place.",
+   "- I'm looking for this place."
+  ],
+  "sims": [
+   83.07482317905449,
+   83.07482317905449,
+   63.68998744466311,
+   79.70238095238096
+  ]
+ },
+ {
+  "zh": "天气预报说明天会下雨。",
+  "beam": "Weather forecasts indicate that it will rain every day.",
+  "rerank": "The weather forecast says it'll rain every day.",
+  "cands": [
+   "The weather forecast says it's going to rain.",
+   "Weather forecasts indicate that it rains every day.",
+   "The weather forecast says it'll rain every day.",
+   "Weather forecasts indicate that it will rain."
+  ],
+  "sims": [
+   32.41938726231774,
+   28.093434343434343,
+   44.12638146031186,
+   27.696441973403907
+  ]
+ },
+ {
+  "zh": "我把钥匙忘在房间里了。",
+  "beam": "I left the keys in the room.",
+  "rerank": "I left the keys in the room.",
+  "cands": [
+   "I left the keys in the room.",
+   "I left the keys in my room.",
+   "I left my keys in the room.",
+   "I left the key in the room."
+  ],
+  "sims": [
+   89.93223477316462,
+   55.46897546897546,
+   89.93223477316462,
+   44.12638146031186
+  ]
+ },
+ {
+  "zh": "可以帮我一个忙吗？",
+  "beam": "Can you do me a favor?",
+  "rerank": "Can you do me a favor?",
+  "cands": [
+   "Can you do me a favor?",
+   "Could you do me a favor?",
+   "Will you do me a favor?",
+   "Would you do me a favor?"
+  ],
+  "sims": [
+   18.331356479057245,
+   18.331356479057245,
+   18.331356479057245,
+   18.331356479057245
+  ]
+ },
+ {
+  "zh": "我下午两点要退房。",
+  "beam": "I have to check out at 2:00 p.m.",
+  "rerank": "I have to check out at 2:00 p.m.",
+  "cands": [
+   "I have to check out at 2:00 p.m.",
+   "I'm checking out at 2:00 p.m.",
+   "I have to check out at 2 p.m.",
+   "I have to check out at 2:00 in the afternoon."
+  ],
+  "sims": [
+   86.26917130700087,
+   86.26917130700087,
+   34.16976027008577,
+   86.26917130700087
+  ]
+ },
+ {
+  "zh": "这个用英语怎么说？",
+  "beam": "How do you say this in English?",
+  "rerank": "How do you say this in English?",
+  "cands": [
+   "How do you say this in English?",
+   "What does this say in English?",
+   "What does that say in English?",
+   "How do you say that in English?"
+  ],
+  "sims": [
+   53.60977455172623,
+   53.60977455172623,
+   53.60977455172623,
+   53.60977455172623
+  ]
+ }
+]
