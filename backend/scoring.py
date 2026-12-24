@@ -19,7 +19,7 @@ import numpy as np
 
 from danger import confusion_tip
 
-MODEL_DIR = Path(os.environ.get("HUAYIN_MODEL_DIR", Path(__file__).resolve().parent.parent / "models" / "xlsr53-espeak"))
+MODEL_DIR = Path(os.environ.get("MOCKUAGE_MODEL_DIR", Path(__file__).resolve().parent.parent / "models" / "xlsr53-espeak"))
 SR = 16000
 
 

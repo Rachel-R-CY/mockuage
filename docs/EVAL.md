@@ -97,7 +97,7 @@
 | ɹ → l | 38 | 1.40 | 21% |
 | θ → t | 13 | 0.54 | 77% |
 
-   speechocean762 的标注员（以可懂度为标准）基本**接受** th→s、ð→z、v→w 这类"中式替换"。而这些恰恰是华音想教的危险音。所以拿这份数据校准，模型也会学着"放过"它们。例如用中文语音念"三克油"，th 校准后得 88 分，不会被提示。
+   speechocean762 的标注员（以可懂度为标准）基本**接受** th→s、ð→z、v→w 这类"中式替换"。而这些恰恰是 Mockuage 想教的危险音。所以拿这份数据校准，模型也会学着"放过"它们。例如用中文语音念"三克油"，th 校准后得 88 分，不会被提示。
    *The annotators largely accept th→s, ð→z, v→w (≤5% judged wrong). A model calibrated to them inherits that leniency, which conflicts with the product goal of teaching exactly these sounds.*
 
 ### 下一步 / Next steps

@@ -8,7 +8,7 @@ body { margin: 0; background: var(--bg); color: var(--ink);
   font: 16px/1.55 -apple-system, "PingFang SC", "Hiragino Sans", "Helvetica Neue", sans-serif; }
 header { max-width: 880px; margin: 0 auto; padding: 36px 20px 8px; }
 .brand { display: flex; align-items: baseline; gap: 10px; }
-.logo { font-size: 34px; font-weight: 800; color: var(--accent); letter-spacing: 2px; }
+.logo { font-size: 34px; font-weight: 800; color: var(--accent); letter-spacing: .5px; }
 .brand .en { font-size: 18px; color: var(--muted); font-weight: 600; }
 .tagline { margin: 6px 0 0; color: var(--muted); }
 .badge { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 99px; font-size: 12px;

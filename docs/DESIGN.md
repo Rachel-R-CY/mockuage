@@ -1,4 +1,4 @@
-# 华音 Huayin — 技术方案 / Technical Design (MVP)
+# Mockuage — 技术方案 / Technical Design (MVP)
 
 > 一句话：用母语的发音去念外语的"拐杖"，用熟了逐步撤掉。
 > MVP 范围：普通话母语 → 英语 / 日语；只做功能 1（谐音转写）、2（危险音标红）、4（跟读打分）。
@@ -126,7 +126,7 @@ MVP 首批危险音清单：
 ## 6. 前后端架构与技术选型 / Architecture
 
 ```
-huayin/
+mockuage/
 ├── backend/            FastAPI (Python)
 │   ├── g2p/            english.py, japanese.py   → IPA
 │   ├── transliterate/  syllabify + DP + zh-cmn 映射表

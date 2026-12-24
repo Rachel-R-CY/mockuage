@@ -1,4 +1,4 @@
-"""阶段 1：在 speechocean762 上评估华音的音素级打分 (H3: 打分与人工判断一致吗?)
+"""阶段 1：在 speechocean762 上评估 Mockuage 的音素级打分 (H3: 打分与人工判断一致吗?)
 
 speechocean762：中国普通话母语者朗读英语，每个音素有 0–2 的人工准确度评分
 (5 位专家打分的平均值)，另有句子级 accuracy (0–10)。
@@ -136,7 +136,7 @@ def report(rows, utt_rows, thr):
     score = np.array([r["score"] for r in rows])
     wrong = human < thr
 
-    print("\n===== speechocean762 test · 华音 baseline =====")
+    print("\n===== speechocean762 · Mockuage baseline =====")
     print(f"utterances: {len(utt_rows)}   phones: {len(rows)}   human<{thr} (mispronounced): {wrong.sum()} ({wrong.mean():.1%})")
     print(f"phone-level  PCC(GOP, human)   = {pearson(gop, human):.3f}")
     print(f"phone-level  PCC(score, human) = {pearson(score, human):.3f}")

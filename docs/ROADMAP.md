@@ -1,4 +1,4 @@
-# 华音 Huayin — Roadmap
+# Mockuage — Roadmap
 
 > 原则：MVP 已证明 **能做出来 (feasibility)**；接下来证明 **有用、做得对 (validity)**。
 > 每个阶段开始前写一页：要验证什么假设、用什么指标、怎样算成功。

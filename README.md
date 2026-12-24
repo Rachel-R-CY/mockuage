@@ -1,4 +1,4 @@
-# 华音 Huayin
+# Mockuage
 
 > 用母语的发音去念外语 —— 开口的拐杖，用熟了就撤掉。
 > Read any foreign language with your native-language sounds, then fade the crutch away.
@@ -20,7 +20,7 @@ MVP：**普通话母语 → English / 日本語**，实现了三个核心功能�
 需要：Python 3.10+、`ffmpeg`、约 1.3 GB 磁盘空间存放打分模型。
 
 ```bash
-cd ~/Desktop/huayin
+git clone https://github.com/Rachel-R-CY/mockuage.git && cd mockuage
 python3 -m venv --system-site-packages .venv
 .venv/bin/pip install -r requirements.txt
 ```

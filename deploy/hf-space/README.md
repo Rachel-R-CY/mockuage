@@ -1,5 +1,5 @@
 ---
-title: Huayin 华音
+title: Mockuage
 emoji: 🗣️
 colorFrom: red
 colorTo: yellow
@@ -9,5 +9,5 @@ pinned: false
 short_description: Read foreign languages with your native-language sounds
 ---
 
-华音 Huayin — 用母语的发音去念外语（普通话 → English / 日本語）。
+Mockuage — 用母语的发音去念外语（普通话 → English / 日本語）。
 Source code: https://github.com/Rachel-R-CY/mockuage

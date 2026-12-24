@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>华音 Huayin · Read any language with your native sounds</title>
-<meta name="description" content="华音 Huayin：用母语的发音去念外语。谐音转写、危险音标注、音素级跟读打分。">
+<title>Mockuage · Read any language with your native sounds</title>
+<meta name="description" content="Mockuage：用母语的发音去念外语。谐音转写、危险音标注、音素级跟读打分。">
 <style>
   :root { --bg:#f7f5f0; --card:#fff; --ink:#1f2328; --muted:#6b7280; --line:#e7e3da; --accent:#b4442f; --soft:#fbe9e5; }
   * { box-sizing:border-box; }
@@ -12,7 +12,7 @@
     font:17px/1.7 -apple-system,"PingFang SC","Hiragino Sans","Helvetica Neue",sans-serif; }
   .wrap { max-width:960px; margin:0 auto; padding:0 22px; }
   header { padding:64px 0 28px; }
-  .logo { font-size:48px; font-weight:800; color:var(--accent); letter-spacing:3px; margin:0; }
+  .logo { font-size:48px; font-weight:800; color:var(--accent); letter-spacing:.5px; margin:0; }
   .logo small { font-size:22px; color:var(--muted); letter-spacing:0; margin-left:10px; font-weight:600; }
   .lead { font-size:21px; margin:10px 0 4px; }
   .lead-en { color:var(--muted); margin:0; }
@@ -50,7 +50,7 @@
 <body>
 <div class="wrap">
   <header>
-    <h1 class="logo">华音<small>Huayin</small></h1>
+    <h1 class="logo">Mockuage<small>用母语念外语</small></h1>
     <p class="lead">用母语的发音去念任何外语 —— 帮你开口的拐杖，用熟了就慢慢撤掉。</p>
     <p class="lead-en">Read any foreign language with your native-language sounds, then let the crutch fade away.</p>
     <div class="btns">
@@ -108,8 +108,19 @@
   </section>
 
   <section>
-    <h2>初步验证 <small>Sanity check</small></h2>
-    <p class="sub">用 macOS 系统 TTS 生成"标准发音"和"中文腔"（中文语音念谐音字）做对照。下一步会在有人工音素级评分的公开数据集上做正式评估。</p>
+    <h2>打分评估 <small>Evaluation · speechocean762</small></h2>
+    <p class="sub">在 speechocean762 测试集上评估：2500 条中国人读英语的录音，每个音素都有人工评分。校准模型在训练集上拟合，训练集和测试集的说话人不重叠。
+      详见 <a href="https://github.com/Rachel-R-CY/mockuage/blob/main/docs/EVAL.md">EVAL.md</a>。</p>
+    <table>
+      <tr><th>指标</th><th>校准前</th><th>校准后</th></tr>
+      <tr><td>音素级 PCC（分数 vs 人工）</td><td class="num">0.376</td><td class="num good">0.484</td></tr>
+      <tr><td>念错检测 AUC</td><td class="num">0.843</td><td class="num good">0.864</td></tr>
+      <tr><td>句子级 PCC</td><td class="num">0.592</td><td class="num good">0.631</td></tr>
+      <tr><td>被标红的音素比例（人工判为念错：4.2%）</td><td class="num bad">25.5%</td><td class="num good">5.1%</td></tr>
+    </table>
+    <p class="sub" style="margin-top:14px">一个发现：标注员基本接受 th→s、ð→z、v→w 这类"中式替换"（被判念错的不到 5%）。Mockuage 的目标是"接近母语"，所以对危险音额外加了一条规则：模型明确听到这类替换时，一律提醒。</p>
+    <h3 style="margin:22px 0 6px;font-size:17px">早期对照：系统 TTS <small style="color:var(--muted);font-weight:400">（校准前的分数）</small></h3>
+    <p class="sub">用 macOS 系统 TTS 生成"标准发音"和"中文腔"（中文语音念谐音字）做对照。</p>
     <table>
       <tr><th>句子</th><th>标准发音</th><th>中文腔</th><th>抓到的问题</th></tr>
       <tr><td>thank you</td><td class="num good">95</td><td class="num bad">40</td><td>th→s, æ→a</td></tr>
@@ -123,14 +134,14 @@
   <section>
     <h2>路线图 <small>Roadmap</small></h2>
     <ol class="road">
-      <li><b>打分 Ground Truth</b>：在 speechocean762（中国人读英语，音素级人工评分）上评估并校准 GOP</li>
+      <li><b>打分 Ground Truth</b> ✅：在 speechocean762 上评估并校准 GOP（见上方表格）</li>
       <li><b>数据驱动的谐音映射</b>：从音译对照数据中学习"音素 → 拼音"的代价</li>
       <li><b>自适应淡出</b>：每个音素的掌握度用 Bayesian Knowledge Tracing 更新，自动从完整谐音降到只剩原文</li>
       <li><b>用户测试</b>：小规模多日练习，记录学习曲线</li>
     </ol>
   </section>
 
-  <footer>华音 Huayin · by Chenyun Ruan · <a href="https://github.com/Rachel-R-CY/mockuage">GitHub</a></footer>
+  <footer>Mockuage · by Chenyun Ruan · <a href="https://github.com/Rachel-R-CY/mockuage">GitHub</a></footer>
 </div>
 </body>
 </html>

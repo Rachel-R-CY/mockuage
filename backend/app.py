@@ -1,4 +1,4 @@
-"""华音 Huayin — FastAPI 后端.
+"""Mockuage — FastAPI 后端.
 
 运行：  cd backend && ../.venv/bin/uvicorn app:app --port 8000
 """
@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PHRASEBOOK = json.loads((ROOT / "data" / "phrasebook.json").read_text(encoding="utf-8"))
 ANALYZERS = {"en": english.analyze, "ja": japanese.analyze}
 
-app = FastAPI(title="华音 Huayin", description="用母语的发音去念外语 — MVP (zh-cmn → en / ja)")
+app = FastAPI(title="Mockuage", description="用母语的发音去念外语 — MVP (zh-cmn → en / ja)")
 
 
 @app.on_event("startup")
